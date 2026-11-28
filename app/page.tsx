@@ -3,18 +3,63 @@ import { Button } from "@/components/ui/button";
 import { services } from "@/lib/services";
 import { serviceIcons } from "@/lib/service-icons";
 import ScrollToHash from "@/components/ScrollToHash";
-import {
-  ArrowRight,
-  BookOpen,
-  Briefcase,
-  Check,
-  Code,
-  GraduationCap,
-  Users,
-} from "lucide-react";
+import { FadeIn } from "@/components/animations/FadeIn";
+import { StaggerChildren, StaggerItem } from "@/components/animations/StaggerChildren";
+import { Hero } from "@/components/home/Hero";
+import { AcademyTracks } from "@/components/home/AcademyTracks";
+import { ProcessTimeline } from "@/components/home/ProcessTimeline";
+import { Marquee } from "@/components/motion/Marquee";
+import { ArrowRight, Building2, Check, Code, User, Users } from "lucide-react";
 
 const ACADEMY_URL = "https://thenookhq.vercel.app/programs";
 const WHATSAPP_URL = "https://wa.me/14168305630";
+
+const technologies = [
+  "Microsoft Azure",
+  "AWS",
+  "GitHub Copilot",
+  "Azure OpenAI",
+  "Power BI",
+  "Databricks",
+  "Python",
+  "SQL",
+  "React",
+  "React Native",
+  ".NET",
+  "Node.js",
+  "DevOps",
+  "AZ-900",
+  "AZ-204",
+  "AI-900",
+  "PL-300",
+];
+
+const formats = [
+  {
+    title: "Cohorts",
+    description: "Learn alongside a small group on a structured schedule, with live sessions, projects and mentorship.",
+    icon: Users,
+    tint: "bg-nook-yellow-soft text-nook-yellow-dark",
+  },
+  {
+    title: "1-on-1 tutoring",
+    description: "Personal sessions built around your coursework, certification exam or career goal.",
+    icon: User,
+    tint: "bg-nook-pink-soft text-nook-pink",
+  },
+  {
+    title: "Team training",
+    description: "Upskill your staff in cloud, AI, GitHub Copilot or data with training tailored to your organization.",
+    icon: Building2,
+    tint: "bg-nook-cyan-soft text-nook-cyan",
+  },
+];
+
+const tints = [
+  "bg-nook-yellow-soft text-nook-yellow-dark",
+  "bg-nook-pink-soft text-nook-pink",
+  "bg-nook-cyan-soft text-nook-cyan",
+];
 
 const work = [
   {
@@ -28,8 +73,7 @@ const work = [
   {
     name: "750hrs Tracker",
     type: "SaaS platform",
-    description:
-      "Time tracking and property management platform for real estate professionals, deployed on Azure.",
+    description: "Time tracking and property management platform for real estate professionals, deployed on Azure.",
     image: "/work/750hrs-tracker.jpg",
     tags: ["React", ".NET Core", "SQL Server"],
   },
@@ -43,46 +87,22 @@ const work = [
   },
 ];
 
-const academy = [
-  {
-    title: "Cohort bootcamp",
-    description:
-      "Small-group programs that take you from fundamentals to building and deploying full projects, with mentorship and code reviews.",
-    icon: Users,
-  },
-  {
-    title: "1-on-1 tutoring",
-    description:
-      "Personal sessions for CS students and self-learners: coursework, assignments, debugging, and concepts explained until they click.",
-    icon: BookOpen,
-  },
-  {
-    title: "Interview & career prep",
-    description:
-      "Mock technical interviews, portfolio and resume reviews, and guidance on landing your first developer role.",
-    icon: Briefcase,
-  },
-];
-
-const steps = [
-  { title: "Free consultation", description: "We talk through your goals, users and budget, with no commitment." },
-  { title: "Clear plan & quote", description: "You get a written scope, timeline and price before any work starts." },
-  { title: "Build in the open", description: "Regular demos and updates, so you see progress and can steer early." },
-  { title: "Launch & support", description: "We deploy, hand over documentation, and stay on for support and improvements." },
-];
-
 const reasons = [
-  "Senior engineering experience from enterprise teams, applied to businesses of every size",
-  "Microsoft Certified: Azure Developer Associate",
-  "Clear quotes and honest timelines, agreed before work starts",
+  "Taught by practitioners who build real products for real clients",
+  "Hands-on labs and projects, not just slides",
+  "Certification-focused preparation for Microsoft, AWS and GitHub exams",
+  "Clear quotes and honest timelines for every client project",
   "You own your code, accounts and documentation",
-  "Security and reliability built in from day one",
-  "Teaching mindset: we explain what we build so your team understands it",
+  "Based in Toronto, working with learners and clients worldwide",
 ];
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
+function SectionHeading({ label, title, children }: { label: string; title: string; children?: React.ReactNode }) {
   return (
-    <p className="text-sm font-semibold uppercase tracking-wider text-brand mb-3">{children}</p>
+    <FadeIn className="mb-12 max-w-2xl">
+      <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand">{label}</p>
+      <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
+      {children && <p className="text-lg leading-relaxed text-muted-foreground">{children}</p>}
+    </FadeIn>
   );
 }
 
@@ -90,228 +110,151 @@ export default function Home() {
   return (
     <>
       <ScrollToHash />
+      <Hero />
 
-      {/* Hero */}
-      <section className="border-b border-border">
-        <div className="container py-20 md:py-28 grid gap-14 lg:grid-cols-2 lg:items-center">
-          <div className="max-w-xl">
-            <SectionLabel>Software studio &amp; tech academy · Toronto</SectionLabel>
-            <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl leading-[1.08] mb-6">
-              We build apps, automate work, and train developers.
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-10">
-              theNookhq builds mobile and web apps, automations and data dashboards for
-              businesses, and runs tutoring and cohort programs for people starting their
-              software careers.
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg">
-                <Link href="/book-consultation">Book a free consultation</Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link href="/#academy">Learn with us</Link>
-              </Button>
-            </div>
-          </div>
-
-          <figure className="rounded-2xl border border-border bg-card p-3 shadow-sm">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/work/klefi.jpg"
-              alt="Klefi on-demand services app, built by theNookhq"
-              className="w-full rounded-xl border border-border"
-            />
-            <figcaption className="flex items-center justify-between gap-4 px-2 pt-3 text-sm text-muted-foreground">
-              <span>
-                <span className="font-semibold text-foreground">Klefi</span> · mobile &amp; web marketplace
-              </span>
-              <Link href="/#work" className="font-medium text-brand hover:underline underline-offset-4">
-                See our work
-              </Link>
-            </figcaption>
-          </figure>
-        </div>
+      {/* Technologies marquee */}
+      <section className="border-b border-border bg-card py-5" aria-label="Technologies and certifications we teach and use">
+        <Marquee items={technologies} />
       </section>
 
-      {/* Credibility strip */}
-      <section className="bg-secondary border-b border-border">
-        <div className="container py-6 flex flex-col gap-2 md:flex-row md:items-center md:justify-between text-sm text-muted-foreground">
-          <span>Engineering experience from teams at</span>
-          <span className="font-semibold text-foreground tracking-wide">
-            Amazon · JFE Shoji Power Canada · Decagon
-          </span>
-          <span className="font-medium text-foreground">Microsoft Certified: Azure Developer</span>
-        </div>
-      </section>
+      {/* Academy */}
+      <section id="academy" className="scroll-mt-16 border-b border-border">
+        <div className="container py-20 md:py-28">
+          <SectionHeading label="theNookhq Academy" title="Training for the jobs tech actually needs">
+            Whether you are starting out, switching careers, or preparing for a certification, our
+            tracks combine live teaching with hands-on projects so you can prove what you know.
+          </SectionHeading>
 
-      {/* Services */}
-      <section className="bg-card border-b border-border">
-        <div className="container py-20 md:py-24">
-          <div className="max-w-2xl mb-12">
-            <SectionLabel>What we do</SectionLabel>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">Services for businesses</h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              From a first app to automating the work your team repeats every day, we design,
-              build and support software that fits how your business runs.
-            </p>
-          </div>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {services.map((service) => {
-              const Icon = serviceIcons[service.id] || Code;
+          <StaggerChildren className="mb-14 grid gap-5 md:grid-cols-3">
+            {formats.map((format) => {
+              const Icon = format.icon;
               return (
-                <Link
-                  key={service.id}
-                  href={`/services/${service.slug}`}
-                  className="group flex flex-col rounded-xl border border-border bg-background p-6 transition-colors hover:border-foreground/30"
-                >
-                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg bg-brand-soft">
-                    <Icon className="h-5 w-5 text-brand" />
+                <StaggerItem key={format.title}>
+                  <div className="h-full rounded-xl border border-border bg-card p-6 transition-transform duration-300 hover:-translate-y-1">
+                    <span className={`mb-5 flex h-11 w-11 items-center justify-center rounded-lg ${format.tint}`}>
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="mb-2 text-lg font-semibold">{format.title}</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{format.description}</p>
                   </div>
-                  <h3 className="text-lg font-semibold mb-2">{service.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-5 flex-1">
-                    {service.shortDescription}
-                  </p>
-                  <span className="inline-flex items-center text-sm font-medium text-foreground">
-                    Learn more
-                    <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </Link>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerChildren>
+
+          <FadeIn>
+            <AcademyTracks academyUrl={ACADEMY_URL} contactUrl={WHATSAPP_URL} />
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Studio services */}
+      <section id="services" className="scroll-mt-16 border-b border-border bg-card">
+        <div className="container py-20 md:py-28">
+          <SectionHeading label="theNookhq Studio" title="Software and AI services for businesses">
+            From a first app to automating the work your team repeats every day, we design, build
+            and support software that fits how your business runs.
+          </SectionHeading>
+          <StaggerChildren className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {services.map((service, index) => {
+              const Icon = serviceIcons[service.id] || Code;
+              return (
+                <StaggerItem key={service.id} className="h-full">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="group flex h-full flex-col rounded-xl border border-border bg-background p-6 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/25"
+                  >
+                    <span className={`mb-5 flex h-11 w-11 items-center justify-center rounded-lg ${tints[index % tints.length]}`}>
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="mb-2 text-lg font-semibold">{service.title}</h3>
+                    <p className="mb-5 flex-1 text-sm leading-relaxed text-muted-foreground">{service.shortDescription}</p>
+                    <span className="inline-flex items-center text-sm font-medium">
+                      Learn more
+                      <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </Link>
+                </StaggerItem>
+              );
+            })}
+          </StaggerChildren>
         </div>
       </section>
 
       {/* Work */}
-      <section id="work" className="border-b border-border scroll-mt-16">
-        <div className="container py-20 md:py-24">
-          <div className="max-w-2xl mb-12">
-            <SectionLabel>Selected work</SectionLabel>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">Products we have built</h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              A few of the web and mobile products our team has designed, built and shipped.
-            </p>
-          </div>
-          <div className="grid gap-6 md:grid-cols-3">
+      <section id="work" className="scroll-mt-16 border-b border-border">
+        <div className="container py-20 md:py-28">
+          <SectionHeading label="Selected work" title="Products we have built">
+            A few of the web and mobile products our studio has designed, built and shipped.
+          </SectionHeading>
+          <StaggerChildren className="grid gap-6 md:grid-cols-3">
             {work.map((project) => (
-              <article key={project.name} className="overflow-hidden rounded-xl border border-border bg-card">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={project.image}
-                  alt={`${project.name} screenshot`}
-                  className="aspect-[8/5] w-full border-b border-border object-cover object-top"
-                  loading="lazy"
-                />
-                <div className="p-6">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-brand mb-2">{project.type}</p>
-                  <h3 className="text-lg font-semibold mb-2">{project.name}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">{project.description}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span key={tag} className="rounded-md border border-border bg-secondary px-2.5 py-1 text-xs text-foreground/80">
-                        {tag}
-                      </span>
-                    ))}
+              <StaggerItem key={project.name} className="h-full">
+                <article className="group h-full overflow-hidden rounded-xl border border-border bg-card">
+                  <div className="overflow-hidden border-b border-border">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={project.image}
+                      alt={`${project.name} screenshot`}
+                      className="aspect-[8/5] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      loading="lazy"
+                    />
                   </div>
-                </div>
-              </article>
+                  <div className="p-6">
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-brand">{project.type}</p>
+                    <h3 className="mb-2 text-lg font-semibold">{project.name}</h3>
+                    <p className="mb-4 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {project.tags.map((tag) => (
+                        <span key={tag} className="rounded-md border border-border bg-secondary px-2.5 py-1 text-xs text-foreground/80">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              </StaggerItem>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Academy */}
-      <section id="academy" className="bg-card border-b border-border scroll-mt-16">
-        <div className="container py-20 md:py-24 grid gap-12 lg:grid-cols-2 lg:items-start">
-          <div className="max-w-xl">
-            <SectionLabel>
-              <span className="inline-flex items-center gap-2">
-                <GraduationCap className="h-4 w-4" /> theNookhq Academy
-              </span>
-            </SectionLabel>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
-              Start your software career with us
-            </h2>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-              Learn from engineers who build real products for real clients. Whether you are a
-              complete beginner, a computer science student, or preparing for your first tech job,
-              we teach the same tools and practices we use in production.
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg">
-                <a href={ACADEMY_URL} target="_blank" rel="noopener noreferrer">Apply for the next cohort</a>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Book a tutoring session</a>
-              </Button>
-            </div>
-          </div>
-          <div className="grid gap-4">
-            {academy.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} className="flex gap-5 rounded-xl border border-border bg-background p-6">
-                  <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg bg-brand-soft">
-                    <Icon className="h-5 w-5 text-brand" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold mb-1">{item.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          </StaggerChildren>
         </div>
       </section>
 
       {/* How it works */}
-      <section id="how-it-works" className="border-b border-border scroll-mt-16">
-        <div className="container py-20 md:py-24">
-          <div className="max-w-2xl mb-12">
-            <SectionLabel>How it works</SectionLabel>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">A simple, transparent process</h2>
+      <section id="how-it-works" className="scroll-mt-16 border-b border-border bg-card">
+        <div className="container grid gap-12 py-20 md:py-28 lg:grid-cols-[1fr_1.4fr]">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <SectionHeading label="How it works" title="A simple, transparent process">
+              The same clear steps whether you are a business starting a project or a learner joining
+              the Academy.
+            </SectionHeading>
           </div>
-          <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step, index) => (
-              <li key={step.title} className="rounded-xl border border-border bg-card p-6">
-                <span className="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
-                  {index + 1}
-                </span>
-                <h3 className="text-lg font-semibold mb-2">{step.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
-              </li>
-            ))}
-          </ol>
+          <ProcessTimeline />
         </div>
       </section>
 
       {/* About */}
-      <section id="about" className="bg-card border-b border-border scroll-mt-16">
-        <div className="container py-20 md:py-24 grid gap-12 lg:grid-cols-2">
-          <div className="max-w-xl">
-            <SectionLabel>About us</SectionLabel>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-6">About theNookhq</h2>
-            <div className="space-y-5 text-base md:text-lg leading-relaxed text-muted-foreground">
+      <section id="about" className="scroll-mt-16 border-b border-border">
+        <div className="container grid gap-12 py-20 md:py-28 lg:grid-cols-2">
+          <FadeIn className="max-w-xl">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand">About us</p>
+            <h2 className="mb-6 text-3xl font-bold tracking-tight sm:text-4xl">About theNookhq</h2>
+            <div className="space-y-5 text-base leading-relaxed text-muted-foreground md:text-lg">
               <p>
-                theNookhq is a Toronto-based software studio and tech academy. We help businesses
-                turn ideas into working products, from mobile and web apps to workflow automation,
-                cloud infrastructure and data dashboards.
+                theNookhq is a Toronto-based technology company with two sides: an Academy that
+                trains people for careers and certifications in cloud, AI, data and software
+                development, and a Studio that builds apps, automations and AI solutions for
+                businesses.
               </p>
               <p>
-                We are led by a senior software engineer with enterprise experience at companies
-                including Amazon and JFE Shoji Power Canada. That same production experience shapes
-                how we build for clients and how we teach.
-              </p>
-              <p>
-                Alongside client work, theNookhq Academy trains new developers through cohorts,
-                1-on-1 tutoring and career preparation.
+                Our team of engineers, data specialists and instructors brings real project
+                experience into every class and every client engagement. What we teach is what we
+                use, and what we build, we explain.
               </p>
             </div>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold mb-5">Why work with us</h3>
-            <ul className="divide-y divide-border rounded-xl border border-border bg-background">
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <h3 className="mb-5 text-lg font-semibold">Why people choose us</h3>
+            <ul className="divide-y divide-border rounded-xl border border-border bg-card">
               {reasons.map((reason) => (
                 <li key={reason} className="flex gap-4 p-5">
                   <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand" />
@@ -319,27 +262,29 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-          </div>
+          </FadeIn>
         </div>
       </section>
 
       {/* CTA */}
       <section className="container py-20 md:py-24">
-        <div className="rounded-2xl bg-primary px-8 py-14 text-center text-primary-foreground md:px-16">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">Ready to get started?</h2>
-          <p className="mx-auto max-w-2xl text-lg text-primary-foreground/75 leading-relaxed mb-8">
-            Book a free consultation to talk about your app, automation or data project, or
-            message us about tutoring and our next cohort.
-          </p>
-          <div className="flex flex-col justify-center gap-3 sm:flex-row">
-            <Button asChild size="lg" className="bg-background text-foreground hover:bg-background/90">
-              <Link href="/book-consultation">Book a free consultation</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
-            </Button>
+        <FadeIn>
+          <div className="rounded-2xl border border-nook-yellow/40 bg-nook-yellow-soft px-8 py-14 text-center md:px-16">
+            <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">Ready to start?</h2>
+            <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-foreground/75">
+              Join the next Academy cohort, book a tutoring session, or tell us about the app,
+              automation or AI project your business needs.
+            </p>
+            <div className="flex flex-col justify-center gap-3 sm:flex-row">
+              <Button asChild size="lg">
+                <a href={ACADEMY_URL} target="_blank" rel="noopener noreferrer">Apply to the Academy</a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="bg-card">
+                <Link href="/book-consultation">Book a consultation</Link>
+              </Button>
+            </div>
           </div>
-        </div>
+        </FadeIn>
       </section>
     </>
   );

@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Poppins } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
 
-const inter = Inter({ subsets: ["latin"] });
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
-  title: "theNookhq | App Development, Automation & Tech Academy",
-  description: "Toronto-based software studio and tech academy. We build mobile and web apps, automations and data dashboards for businesses, and train new developers through cohorts and 1-on-1 tutoring.",
+  title: "theNookhq | Tech Academy & Software Studio in Toronto",
+  description: "theNookhq trains people for careers and certifications in cloud, AI, GitHub Copilot, data and software development, and builds apps, automations and AI solutions for businesses.",
 };
 
 export default function RootLayout({
@@ -19,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.className} bg-background text-foreground`}>
+      <body className={`${poppins.className} bg-background text-foreground`}>
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
@@ -52,6 +53,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             gtag('config', 'AW-17870471623');
           `}
         </Script>
+        <ScrollProgress />
         <Header />
         <main className="min-h-screen">{children}</main>
         <Footer />

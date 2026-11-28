@@ -4,13 +4,14 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Menu, Code2, Cloud } from "lucide-react";
+import { Menu } from "lucide-react";
+import { Logo } from "@/components/brand/Logo";
 import { useState } from "react";
 
 const navigation = [
-  { name: "Services", href: "/services" },
-  { name: "Work", href: "/#work" },
   { name: "Academy", href: "/#academy" },
+  { name: "Services", href: "/#services" },
+  { name: "Work", href: "/#work" },
   { name: "How It Works", href: "/#how-it-works" },
   { name: "About", href: "/#about" },
 ];
@@ -47,15 +48,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/90">
       <nav className="container flex h-16 items-center justify-between">
-        <Link href="/" className="flex items-center gap-3" onClick={handleLinkClick}>
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
-            <Code2 className="h-5 w-5 text-brand-soft" strokeWidth={2.5} />
-          </span>
-          <span className="flex flex-col leading-tight">
-            <span className="text-lg font-bold tracking-tight text-foreground">theNookhq</span>
-            <span className="text-xs font-medium text-muted-foreground">Software Studio &amp; Academy</span>
-          </span>
-        </Link>
+        <Logo onClick={handleLinkClick} />
         <div className="hidden lg:flex items-center space-x-8">
           {navigation.map((item) => {
             return (
@@ -75,7 +68,7 @@ export default function Header() {
         </div>
         <div className="hidden lg:flex">
           <Button asChild>
-            <Link href="/book-consultation">Book Consultation</Link>
+            <Link href="/book-consultation">Get in touch</Link>
           </Button>
         </div>
         <div className="lg:hidden">
@@ -111,7 +104,7 @@ export default function Header() {
               );
             })}
             <Button asChild className="w-full" onClick={handleLinkClick}>
-              <Link href="/book-consultation">Book Consultation</Link>
+              <Link href="/book-consultation">Get in touch</Link>
             </Button>
           </div>
         </div>

@@ -20,8 +20,17 @@ const config = {
     extend: {
       colors: {
         brand: {
-          DEFAULT: "#B45309", /* muted amber, accent only */
-          soft: "#F6EBDC",
+          DEFAULT: "#C2185B", /* logo pink, darkened for readable small text */
+          soft: "#FDE8F1",
+        },
+        nook: {
+          pink: "#D6336C",
+          "pink-soft": "#FDE8F1",
+          cyan: "#0E8FAD",
+          "cyan-soft": "#E0F5FA",
+          yellow: "#FBBF24",
+          "yellow-soft": "#FEF5DE",
+          "yellow-dark": "#A86A0A",
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -71,10 +80,15 @@ const config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        marquee: "marquee 40s linear infinite",
       },
     },
   },
