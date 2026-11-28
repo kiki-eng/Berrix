@@ -102,7 +102,7 @@ export default function Header() {
             </div>
           </div>
         </Link>
-        <div className="hidden md:flex items-center space-x-8">
+        <div className="hidden lg:flex items-center space-x-8">
           {navigation.map((item) => {
             return (
               <Link
@@ -119,12 +119,12 @@ export default function Header() {
             );
           })}
         </div>
-        <div className="hidden md:flex">
+        <div className="hidden lg:flex">
           <Button asChild>
             <Link href="/book-consultation">Book Consultation</Link>
           </Button>
         </div>
-        <div className="md:hidden">
+        <div className="lg:hidden">
           <Button
             variant="ghost"
             size="icon"
@@ -136,7 +136,7 @@ export default function Header() {
         </div>
       </nav>
       {mobileMenuOpen && (
-        <div className="md:hidden border-t bg-background">
+        <div className="lg:hidden border-t bg-background">
           <div className="container py-4 space-y-4">
             {navigation.map((item) => {
               return (
