@@ -45,62 +45,16 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-primary/20 bg-background/95 backdrop-blur-md supports-[backdrop-filter]:bg-background/90 shadow-lg shadow-primary/10">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/90">
       <nav className="container flex h-16 items-center justify-between">
-        <Link href="/" className="flex items-center space-x-3 group" onClick={handleLinkClick}>
-          <div className="relative flex items-center gap-3">
-            {/* Premium Logo Icon Container */}
-            <div className="relative">
-              {/* Outer animated glow ring with multi-green */}
-              <div className="absolute -inset-2 rounded-xl bg-gradient-to-br from-primary/30 via-amber-500/20 to-orange-400/20 blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-pulse" />
-              
-              {/* Border glow effect with multi-green */}
-              <div className="absolute -inset-0.5 rounded-xl bg-gradient-to-br from-primary/40 via-amber-500/25 to-orange-400/25 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm" />
-              
-              {/* Main icon container with multiple layers and multi-green gradient */}
-              <div className="relative w-12 h-12 rounded-xl bg-gradient-to-br from-primary via-amber-500 to-orange-400 flex items-center justify-center shadow-2xl shadow-primary/40 group-hover:shadow-amber-500/60 transition-all duration-500 group-hover:scale-110 overflow-hidden border border-primary/30 group-hover:border-amber-500/50">
-                {/* Animated shimmer effect */}
-                <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_30%,rgba(255,255,255,0.15)_50%,transparent_70%)] bg-[length:200%_200%] group-hover:animate-[shimmer_2s_infinite]" />
-                
-                {/* Grid pattern overlay */}
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.1)_50%,transparent_100%),linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.1)_50%,transparent_100%)] bg-[length:8px_8px] opacity-50" />
-                
-                {/* Dual icon effect for depth */}
-                <Code2 className="w-7 h-7 text-primary-foreground relative z-10 drop-shadow-lg" strokeWidth={2.5} />
-                <Code2 className="w-7 h-7 text-primary-foreground/30 absolute inset-0 blur-md" strokeWidth={2.5} />
-              </div>
-              
-              {/* Corner accent dots with different greens */}
-              <div className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-500/80 blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 animate-pulse" />
-              <div className="absolute -bottom-1 -left-1 w-1.5 h-1.5 rounded-full bg-orange-400/60 blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            </div>
-            
-            {/* Premium Logo Text with multiple effects */}
-            <div className="relative flex flex-col">
-              {/* Main text with gradient */}
-              <span className="text-xl font-bold tracking-tight bg-gradient-to-r from-foreground via-foreground to-foreground/80 bg-clip-text text-transparent group-hover:from-primary group-hover:via-primary group-hover:to-primary/80 transition-all duration-500 relative z-10 drop-shadow-sm leading-tight">
-                theNookhq
-              </span>
-              
-              {/* Subtitle - Software Solution */}
-              <span className="text-xs font-medium tracking-wide text-muted-foreground/80 group-hover:text-primary/70 transition-colors duration-500 leading-tight mt-0.5">
-                Software Studio &amp; Academy
-              </span>
-              
-              {/* Animated gradient underline */}
-              <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-primary via-primary/80 to-primary/50 group-hover:w-full transition-all duration-500 rounded-full shadow-sm shadow-primary/50" />
-              
-              {/* Text glow effect behind with multi-green */}
-              <span className="absolute inset-0 text-xl font-bold tracking-tight bg-gradient-to-r from-primary/50 via-amber-500/40 to-orange-400/50 bg-clip-text text-transparent blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-500 leading-tight">
-                theNookhq
-              </span>
-              
-              {/* Subtle text shadow with green */}
-              <span className="absolute inset-0 text-xl font-bold tracking-tight bg-gradient-to-r from-amber-500/20 via-primary/20 to-orange-400/20 blur-sm opacity-0 group-hover:opacity-50 transition-opacity duration-500 leading-tight">
-                theNookhq
-              </span>
-            </div>
-          </div>
+        <Link href="/" className="flex items-center gap-3" onClick={handleLinkClick}>
+          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
+            <Code2 className="h-5 w-5 text-brand-soft" strokeWidth={2.5} />
+          </span>
+          <span className="flex flex-col leading-tight">
+            <span className="text-lg font-bold tracking-tight text-foreground">theNookhq</span>
+            <span className="text-xs font-medium text-muted-foreground">Software Studio &amp; Academy</span>
+          </span>
         </Link>
         <div className="hidden lg:flex items-center space-x-8">
           {navigation.map((item) => {

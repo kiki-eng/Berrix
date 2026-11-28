@@ -21,10 +21,10 @@ export default function ServicesPage() {
           const Icon = serviceIcons[service.id];
           return (
             <Link key={service.id} href={`/services/${service.slug}`} className="block group">
-              <Card className="group-hover:shadow-xl group-hover:shadow-primary/5 group-hover:border-primary/20 transition-all duration-300 flex flex-col cursor-pointer h-full border-2 hover:-translate-y-1">
+              <Card className="group-hover:border-foreground/30 transition-colors flex flex-col cursor-pointer h-full border">
                 <CardHeader>
-                  <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300">
-                    <Icon className="w-7 h-7 text-primary" />
+                  <div className="w-14 h-14 rounded-xl bg-brand-soft flex items-center justify-center mb-4">
+                    <Icon className="w-7 h-7 text-brand" />
                   </div>
                   <CardTitle className="text-xl group-hover:text-primary transition-colors">{service.title}</CardTitle>
                   <CardDescription className="text-base leading-relaxed">{service.shortDescription}</CardDescription>

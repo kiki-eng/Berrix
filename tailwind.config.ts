@@ -19,6 +19,10 @@ const config = {
     },
     extend: {
       colors: {
+        brand: {
+          DEFAULT: "#B45309", /* muted amber, accent only */
+          soft: "#F6EBDC",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
