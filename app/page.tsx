@@ -2,11 +2,14 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { services } from "@/lib/services";
-import { ArrowRight, CheckCircle2, Code, Cloud, Zap, Shield, Calendar, Target, Rocket, TrendingUp, Users, Lock, ArrowUp, ShieldCheck } from "lucide-react";
+import { Code, Cloud, Shield, Calendar, Target, Rocket, TrendingUp, Users, GraduationCap, BookOpen, Briefcase } from "lucide-react";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { StaggerChildren, StaggerItem } from "@/components/animations/StaggerChildren";
 import ScrollToHash from "@/components/ScrollToHash";
 import { serviceIcons } from "@/lib/service-icons";
+
+const ACADEMY_URL = "https://thenookhq.vercel.app/programs";
+const WHATSAPP_URL = "https://wa.me/14168305630";
 
 export default function Home() {
   return (
@@ -50,26 +53,26 @@ export default function Home() {
           <FadeIn className="max-w-2xl">
             <div className="inline-flex items-center rounded-full border border-primary/30 bg-card/50 backdrop-blur-md px-4 py-1.5 text-sm mb-8 shadow-lg">
               <span className="w-2 h-2 bg-primary rounded-full mr-2 animate-pulse" />
-              <span className="text-foreground font-medium">Trusted by modern businesses</span>
+              <span className="text-foreground font-medium">Software studio &amp; tech academy · Toronto</span>
             </div>
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl mb-6 leading-tight">
               <span className="bg-gradient-to-r from-foreground via-foreground to-foreground/80 bg-clip-text text-transparent">
-                Building scalable software
+                We build apps,
               </span>
               <br />
               <span className="bg-gradient-to-r from-primary via-emerald-500 to-teal-400 bg-clip-text text-transparent">
-                solutions for modern businesses
+                automate work, and train developers
               </span>
             </h1>
             <p className="text-lg text-muted-foreground sm:text-xl max-w-xl leading-relaxed mb-10">
-              Custom applications, <span className="text-emerald-400 font-medium">Azure cloud</span>, <span className="text-teal-400 font-medium">automation</span>, <span className="text-primary font-medium">AI</span>, and <span className="text-emerald-400 font-semibold">enterprise-grade security</span> designed to solve real business problems with <span className="text-teal-400 font-semibold">complete data protection</span>.
+              theNookhq builds <span className="text-emerald-400 font-medium">mobile and web apps</span>, <span className="text-teal-400 font-medium">automations</span> and <span className="text-primary font-medium">data dashboards</span> for businesses, and runs <span className="text-emerald-400 font-semibold">tutoring and cohort programs</span> for people starting their software careers.
             </p>
             <div className="flex flex-col gap-4 sm:flex-row">
               <Button asChild size="lg" className="shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-emerald-500/40 transition-all hover:scale-105 bg-gradient-to-r from-primary via-emerald-500 to-primary hover:from-primary hover:via-emerald-500 hover:to-teal-400">
                 <Link href="/book-consultation">Book a consultation</Link>
               </Button>
               <Button asChild variant="outline" size="lg" className="border-2 border-primary/30 hover:bg-emerald-500/10 hover:border-emerald-500/50 transition-all backdrop-blur-sm">
-                <Link href="/services">View services</Link>
+                <Link href="/#academy">Learn with us</Link>
               </Button>
             </div>
           </FadeIn>
@@ -96,7 +99,7 @@ export default function Home() {
                         <div className="w-3 h-3 rounded-full bg-yellow-500/90 shadow-sm" />
                         <div className="w-3 h-3 rounded-full bg-green-500/90 shadow-sm" />
                       </div>
-                      <span className="text-xs text-muted-foreground ml-2 font-mono font-semibold">berrix@azure:~</span>
+                      <span className="text-xs text-muted-foreground ml-2 font-mono font-semibold">thenookhq@azure:~</span>
                     </div>
                     <div className="text-xs text-muted-foreground font-mono">v2.4.1</div>
                   </div>
@@ -109,7 +112,7 @@ export default function Home() {
                     </div>
                     <div className="flex items-start gap-3 p-3.5 rounded-lg bg-primary/10 border border-primary/20 backdrop-blur-sm ml-8 shadow-sm hover:bg-primary/15 transition-colors">
                       <span className="text-green-500 font-bold">✓</span>
-                      <code className="text-foreground/95 flex-1">Deployment successful: app-berrix-prod</code>
+                      <code className="text-foreground/95 flex-1">Deployment successful: client-app-prod</code>
                     </div>
                     <div className="flex items-start gap-3 p-3.5 rounded-lg bg-primary/10 border border-primary/20 backdrop-blur-sm ml-16 shadow-sm hover:bg-primary/15 transition-colors">
                       <span className="text-blue-500 font-bold">→</span>
@@ -236,53 +239,142 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Stats with Percentages - Vitech Studio Style */}
-      <section className="container py-24 relative overflow-hidden">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left side - Content */}
-          <FadeIn>
+      {/* Selected work */}
+      <section id="work" className="container py-24 relative overflow-hidden scroll-mt-20">
+        <div className="relative">
+          <FadeIn className="mb-16 text-center">
+            <div className="inline-flex items-center rounded-full border border-primary/30 bg-card/50 backdrop-blur-md px-4 py-1.5 text-sm mb-6">
+              <span className="text-primary font-semibold">SELECTED WORK</span>
+            </div>
             <h2 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl mb-6">
-              <span className="text-foreground">Building Scalable Solutions for</span>
+              <span className="text-foreground">Products we have </span>
+              <span className="bg-gradient-to-r from-primary via-emerald-500 to-teal-400 bg-clip-text text-transparent">
+                built.
+              </span>
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              A few of the web and mobile products our team has designed, built and shipped.
+            </p>
+          </FadeIn>
+
+          <StaggerChildren className="grid gap-8 md:grid-cols-3">
+            {[
+              {
+                name: "Klefi",
+                type: "Mobile & web marketplace",
+                description: "On-demand services app for same-day delivery, auto detailing and vehicle maintenance, with iOS and Android apps, a web app and backend APIs.",
+                image: "/work/klefi.jpg",
+                tags: ["React Native", "React", ".NET"],
+              },
+              {
+                name: "750hrs Tracker",
+                type: "SaaS platform",
+                description: "Time tracking and property management platform for real estate professionals, deployed on Azure.",
+                image: "/work/750hrs-tracker.jpg",
+                tags: ["React", ".NET Core", "SQL Server"],
+              },
+              {
+                name: "VolunteerBridge",
+                type: "NGO web platform",
+                description: "Web app connecting volunteers with NGOs, with separate accounts for volunteers and organizations to post and manage opportunities.",
+                image: "/work/volunteerbridge.jpg",
+                tags: ["Web app", "JavaScript"],
+              },
+            ].map((project) => (
+              <StaggerItem key={project.name}>
+                <Card className="border-2 border-primary/20 bg-card/50 overflow-hidden h-full hover:border-primary/30 hover:shadow-xl transition-all duration-500">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={project.image}
+                    alt={`${project.name} screenshot`}
+                    className="w-full aspect-[8/5] object-cover object-top border-b border-primary/20"
+                    loading="lazy"
+                  />
+                  <div className="p-6">
+                    <div className="text-xs font-semibold uppercase tracking-wide text-emerald-400 mb-2">{project.type}</div>
+                    <h3 className="text-xl font-semibold text-foreground mb-2">{project.name}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-4">{project.description}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {project.tags.map((tag) => (
+                        <span key={tag} className="text-xs rounded-full border border-primary/25 bg-primary/10 px-2.5 py-1 text-foreground/80">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </Card>
+              </StaggerItem>
+            ))}
+          </StaggerChildren>
+        </div>
+      </section>
+
+      {/* Academy */}
+      <section id="academy" className="container py-24 relative overflow-hidden scroll-mt-20">
+        <div className="grid lg:grid-cols-2 gap-12 items-start">
+          <FadeIn>
+            <div className="inline-flex items-center rounded-full border border-primary/30 bg-card/50 backdrop-blur-md px-4 py-1.5 text-sm mb-6">
+              <GraduationCap className="w-4 h-4 text-primary mr-2" />
+              <span className="text-foreground font-semibold">theNookhq Academy</span>
+            </div>
+            <h2 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl mb-6">
+              <span className="text-foreground">Start your software</span>
               <br />
               <span className="bg-gradient-to-r from-primary via-emerald-500 to-teal-400 bg-clip-text text-transparent">
-                Modern Businesses.
+                career with us.
               </span>
             </h2>
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed max-w-xl">
-              At <span className="text-primary font-semibold">Berrix</span>, we combine <span className="text-emerald-400 font-medium">senior-level engineering expertise</span> with <span className="text-teal-400 font-medium">Azure-first architecture</span> and <span className="text-emerald-400 font-semibold">security-first design</span> to deliver custom software solutions that solve real business problems. We&apos;re not just developers, we&apos;re your <span className="text-primary font-medium">long-term technology partners</span>, committed to building systems that are <span className="text-emerald-400 font-semibold">secure by default</span>, <span className="text-teal-400 font-medium">scalable</span>, and support your growth.
+              Learn from engineers who build real products for real clients. Whether you are a
+              complete beginner, a computer science student, or getting ready for your first tech
+              job, we teach the same tools and practices we use in production.
             </p>
-            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:shadow-xl transition-all">
-              <Link href="/#why-berrix">Learn more about us</Link>
-            </Button>
+            <div className="flex flex-col gap-4 sm:flex-row">
+              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:shadow-xl transition-all">
+                <a href={ACADEMY_URL} target="_blank" rel="noopener noreferrer">Apply for the next cohort</a>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="border-2 border-primary/30 hover:bg-emerald-500/10 hover:border-emerald-500/50">
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Book a tutoring session</a>
+              </Button>
+            </div>
           </FadeIn>
 
-          {/* Right side - Stats Cards */}
-          <div className="grid gap-6">
-            <FadeIn delay={0.1}>
-              <Card className="border-2 border-primary/20 bg-card p-6 hover:border-primary/30 hover:shadow-xl transition-all duration-500">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="text-5xl font-bold text-foreground">+60%</div>
-                  <ArrowUp className="w-8 h-8 text-primary" />
-                </div>
-                <h3 className="text-xl font-semibold text-foreground mb-2">Traffic Increase</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  By optimizing your website for search engines and enhancing user experience.
-                </p>
-              </Card>
-            </FadeIn>
-            <FadeIn delay={0.2}>
-              <Card className="border-2 border-primary/20 bg-card p-6 hover:border-emerald-500/30 hover:shadow-xl transition-all duration-500">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="text-5xl font-bold bg-gradient-to-br from-emerald-500 to-emerald-400 bg-clip-text text-transparent">+30%</div>
-                  <ArrowUp className="w-8 h-8 text-emerald-500" />
-                </div>
-                <h3 className="text-xl font-semibold text-foreground mb-2">Revenue <span className="text-emerald-400">Increase</span></h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Rise in revenue as more <span className="text-primary/80">visitors convert</span> into <span className="text-emerald-400/80">paying customers</span>.
-                </p>
-              </Card>
-            </FadeIn>
-          </div>
+          <StaggerChildren className="grid gap-5">
+            {[
+              {
+                title: "Cohort bootcamp",
+                description: "Structured, small-group programs that take you from fundamentals to building and deploying full projects, with mentorship and code reviews along the way.",
+                icon: Users,
+              },
+              {
+                title: "1-on-1 tutoring",
+                description: "Personal sessions for CS students and self-learners: coursework, assignments, debugging help, and concepts explained until they click.",
+                icon: BookOpen,
+              },
+              {
+                title: "Interview & career prep",
+                description: "Mock technical interviews, portfolio and resume reviews, and guidance on landing your first developer role in Canada and beyond.",
+                icon: Briefcase,
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <StaggerItem key={item.title}>
+                  <Card className="border-2 border-primary/20 bg-card p-6 hover:border-emerald-500/30 hover:shadow-xl transition-all duration-500">
+                    <div className="flex gap-5">
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                        <Icon className="w-6 h-6 text-primary" />
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-semibold text-foreground mb-2">{item.title}</h3>
+                        <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
+                      </div>
+                    </div>
+                  </Card>
+                </StaggerItem>
+              );
+            })}
+          </StaggerChildren>
         </div>
       </section>
 
@@ -365,8 +457,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why Berrix */}
-      <section id="why-berrix" className="container py-24 relative overflow-hidden">
+      {/* Why theNookhq / About */}
+      <section id="about" className="container py-24 relative overflow-hidden scroll-mt-20">
         {/* Advanced background decoration */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/8 to-transparent pointer-events-none" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(34,197,94,0.10),transparent_50%)] pointer-events-none" />
@@ -379,7 +471,7 @@ export default function Home() {
             </div>
             <h2 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl mb-6">
               <span className="bg-gradient-to-r from-foreground via-emerald-400 to-primary bg-clip-text text-transparent">
-                Why Berrix
+                Why theNookhq
               </span>
             </h2>
             <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -401,21 +493,21 @@ export default function Home() {
                     <Users className="w-6 h-6 text-primary-foreground" />
                   </div>
                   <h3 className="text-2xl font-bold bg-gradient-to-r from-foreground via-emerald-400 to-primary bg-clip-text text-transparent">
-                    About Berrix
+                    About theNookhq
                   </h3>
                 </div>
                 <div className="space-y-5 text-base md:text-lg leading-relaxed text-muted-foreground">
                   <p>
-                    <span className="text-foreground font-semibold">Berrix Consulting</span> is a <span className="text-emerald-400 font-medium">US-based software solution company</span> with over <span className="text-primary font-bold">a decade of experience</span> delivering <span className="text-teal-400 font-medium">reliable, custom-built technology solutions</span>. We partner with businesses to design and implement <span className="text-emerald-400 font-medium">scalable systems</span>, from <span className="text-primary font-medium">enterprise applications</span> and <span className="text-teal-400 font-medium">cloud infrastructure</span> to <span className="text-emerald-400 font-medium">automation platforms</span> and <span className="text-primary font-medium">AI-powered solutions</span>.
+                    <span className="text-foreground font-semibold">theNookhq</span> is a <span className="text-emerald-400 font-medium">Toronto-based software studio and tech academy</span>. We help businesses turn ideas into working products, from <span className="text-primary font-medium">mobile and web apps</span> to <span className="text-teal-400 font-medium">workflow automation</span>, <span className="text-emerald-400 font-medium">cloud infrastructure</span> and <span className="text-primary font-medium">data dashboards</span>.
                   </p>
                   <p>
-                    As a <span className="text-primary font-semibold">registered Limited Liability Company (LLC) in the United States</span>, Berrix operates with <span className="text-emerald-400 font-medium">full legal compliance</span>, <span className="text-teal-400 font-medium">professional accountability</span>, and <span className="text-primary font-medium">industry best practices</span>. Our clients work with a <span className="text-emerald-400 font-semibold">legitimate, established technology partner</span>, not a freelance brand or short-term operation.
+                    theNookhq is led by a <span className="text-emerald-400 font-medium">senior software engineer</span> with enterprise experience across companies including <span className="text-foreground font-semibold">Amazon</span> and <span className="text-foreground font-semibold">JFE Shoji Power Canada</span>, and is <span className="text-primary font-semibold">Microsoft Certified: Azure Developer Associate</span>. That same production experience shapes how we build for clients and how we teach.
                   </p>
                   <p>
-                    Our team specializes in <span className="text-teal-400 font-medium">custom software solutions</span>, <span className="text-emerald-400 font-medium">Microsoft Azure cloud solutions</span>, <span className="text-primary font-medium">DevOps engineering</span>, <span className="text-teal-400 font-medium">identity and access management (IAM)</span>, <span className="text-emerald-400 font-medium">automation and AI</span>, <span className="text-primary font-medium">data & business intelligence</span>, and <span className="text-emerald-400 font-semibold">data governance & security</span>. Every solution we build is driven by <span className="text-emerald-400 font-medium">real business requirements</span>, engineered with <span className="text-teal-400 font-semibold">security-first architecture</span> and <span className="text-primary font-semibold">enterprise-grade protection</span>, and focused on delivering <span className="text-primary font-medium">measurable, long-term value</span>.
+                    Alongside client work, <span className="text-teal-400 font-medium">theNookhq Academy</span> trains the next generation of developers through cohorts, 1-on-1 tutoring and career preparation, so every learner is taught by people who build real software every day.
                   </p>
                   <p>
-                    We take pride in <span className="text-emerald-400 font-medium">transparent communication</span>, <span className="text-teal-400 font-medium">dependable delivery</span>, and building <span className="text-primary font-semibold">lasting partnerships</span> with organizations across multiple industries.
+                    We believe in <span className="text-emerald-400 font-medium">clear communication</span>, <span className="text-teal-400 font-medium">honest timelines</span>, and building <span className="text-primary font-semibold">long-term relationships</span> with the people and businesses we work with.
                   </p>
                 </div>
               </div>
@@ -431,7 +523,7 @@ export default function Home() {
               },
               {
                 title: "Senior-level engineering experience",
-                description: "Our team brings years of experience building production systems at scale with security and reliability as core principles.",
+                description: "Built by engineers with enterprise experience shipping production systems, with security and reliability as core principles.",
                 icon: Users
               },
               {
@@ -440,9 +532,9 @@ export default function Home() {
                 icon: Cloud
               },
               {
-                title: "Data governance & compliance",
-                description: "We help you meet regulatory requirements (GDPR, HIPAA, SOC 2) and implement robust data governance frameworks.",
-                icon: Lock
+                title: "Teaching built in",
+                description: "We document everything and walk your team through it, so you understand and own what we build. The same habit powers our Academy.",
+                icon: BookOpen
               },
               {
                 title: "Scalable, maintainable systems",
@@ -502,71 +594,6 @@ export default function Home() {
               </StaggerItem>
               );
             })}
-          </StaggerChildren>
-        </div>
-      </section>
-
-      {/* Testimonials Section - Vitech Studio Style */}
-      <section className="container py-24 relative overflow-hidden">
-        {/* Wavy background pattern */}
-        <div className="absolute inset-0 opacity-20">
-          <svg className="w-full h-full" viewBox="0 0 1200 400" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="waveGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="rgba(34,197,94,0.1)" />
-                <stop offset="50%" stopColor="rgba(34,197,94,0.2)" />
-                <stop offset="100%" stopColor="rgba(34,197,94,0.1)" />
-              </linearGradient>
-            </defs>
-            <path d="M0,200 Q300,150 600,200 T1200,200 L1200,400 L0,400 Z" fill="url(#waveGradient)" />
-            <path d="M0,250 Q300,200 600,250 T1200,250 L1200,400 L0,400 Z" fill="url(#waveGradient)" opacity="0.5" />
-            <path d="M0,300 Q300,250 600,300 T1200,300 L1200,400 L0,400 Z" fill="url(#waveGradient)" opacity="0.3" />
-          </svg>
-        </div>
-        
-        <div className="relative">
-          <FadeIn className="mb-16 text-center">
-            <div className="inline-flex items-center rounded-full border border-primary/30 bg-card/50 backdrop-blur-md px-4 py-1.5 text-sm mb-6">
-              <span className="text-primary font-semibold">TESTIMONIAL</span>
-            </div>
-            <h2 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl mb-6">
-              <span className="text-foreground">Client </span>
-              <span className="bg-gradient-to-r from-primary via-emerald-500 to-teal-400 bg-clip-text text-transparent">
-                Feedback & Reviews.
-              </span>
-            </h2>
-          </FadeIn>
-          
-          <StaggerChildren className="grid gap-8 md:grid-cols-3">
-            {[
-              {
-                quote: "Berrix Software Solutions' Azure cloud architecture has significantly improved our system performance and scalability. Their expertise and strategic approach delivered real growth for our business.",
-                name: "Benjamin Allen",
-                title: "CTO"
-              },
-              {
-                quote: "Berrix completely transformed our development workflow, giving us modern DevOps practices and enhanced automation. The entire implementation process was managed efficiently, and the results exceeded our expectations.",
-                name: "Amanda Hurlburt",
-                title: "Product Owner"
-              },
-              {
-                quote: "The engineering team at Berrix created a robust, scalable solution that aligns perfectly with our business needs. Their creativity and attention to detail exceeded our expectations.",
-                name: "Peter Hayes",
-                title: "Marketing Director"
-              }
-            ].map((testimonial, index) => (
-              <StaggerItem key={index}>
-                <Card className="border-2 border-primary/20 bg-card/50 backdrop-blur-sm p-6 h-full hover:border-primary/30 hover:shadow-xl transition-all duration-500">
-                  <blockquote className="text-base italic text-foreground/90 leading-relaxed mb-6">
-                    &ldquo;{testimonial.quote}&rdquo;
-                  </blockquote>
-                  <div className="text-center">
-                    <div className="font-semibold text-foreground mb-1">{testimonial.name}</div>
-                    <div className="text-sm text-muted-foreground">{testimonial.title}</div>
-                  </div>
-                </Card>
-              </StaggerItem>
-            ))}
           </StaggerChildren>
         </div>
       </section>

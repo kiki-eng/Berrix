@@ -91,7 +91,7 @@ export default function BookConsultationPage() {
             </span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Schedule a free consultation to explore how Berrix can help your business thrive.
+            Schedule a free consultation to explore how theNookhq can help your business, or to talk about tutoring and our cohort programs.
           </p>
         </div>
 

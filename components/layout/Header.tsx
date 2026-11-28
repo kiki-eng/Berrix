@@ -9,8 +9,10 @@ import { useState } from "react";
 
 const navigation = [
   { name: "Services", href: "/services" },
+  { name: "Work", href: "/#work" },
+  { name: "Academy", href: "/#academy" },
   { name: "How It Works", href: "/#how-it-works" },
-  { name: "About", href: "/#why-berrix" },
+  { name: "About", href: "/#about" },
 ];
 
 export default function Header() {
@@ -77,12 +79,12 @@ export default function Header() {
             <div className="relative flex flex-col">
               {/* Main text with gradient */}
               <span className="text-xl font-bold tracking-tight bg-gradient-to-r from-foreground via-foreground to-foreground/80 bg-clip-text text-transparent group-hover:from-primary group-hover:via-primary group-hover:to-primary/80 transition-all duration-500 relative z-10 drop-shadow-sm leading-tight">
-                Berrix
+                theNookhq
               </span>
               
               {/* Subtitle - Software Solution */}
               <span className="text-xs font-medium tracking-wide text-muted-foreground/80 group-hover:text-primary/70 transition-colors duration-500 leading-tight mt-0.5">
-                Software Solution
+                Software Studio &amp; Academy
               </span>
               
               {/* Animated gradient underline */}
@@ -90,12 +92,12 @@ export default function Header() {
               
               {/* Text glow effect behind with multi-green */}
               <span className="absolute inset-0 text-xl font-bold tracking-tight bg-gradient-to-r from-primary/50 via-emerald-500/40 to-teal-400/50 bg-clip-text text-transparent blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-500 leading-tight">
-                Berrix
+                theNookhq
               </span>
               
               {/* Subtle text shadow with green */}
               <span className="absolute inset-0 text-xl font-bold tracking-tight bg-gradient-to-r from-emerald-500/20 via-primary/20 to-teal-400/20 blur-sm opacity-0 group-hover:opacity-50 transition-opacity duration-500 leading-tight">
-                Berrix
+                theNookhq
               </span>
             </div>
           </div>

@@ -7,10 +7,12 @@ import {
   Zap, 
   BarChart3,
   ShieldCheck,
+  Smartphone,
 } from "lucide-react";
 
 // Service icon mappings
 export const serviceIcons: Record<string, LucideIcon> = {
+  "mobile-apps": Smartphone,
   "custom-software": Code,
   "cloud-azure": Cloud,
   "devops": Settings,

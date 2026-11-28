@@ -63,7 +63,7 @@ export async function POST(request: NextRequest) {
               </div>
             </div>
             <div class="footer">
-              <p>This email was sent from the Berrix Software Solutions consultation form.</p>
+              <p>This email was sent from the theNookhq consultation form.</p>
             </div>
           </div>
         </body>
@@ -79,7 +79,7 @@ export async function POST(request: NextRequest) {
           Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
         },
         body: JSON.stringify({
-          from: process.env.RESEND_FROM_EMAIL || "Berrix <onboarding@resend.dev>",
+          from: process.env.RESEND_FROM_EMAIL || "theNookhq <onboarding@resend.dev>",
           to: recipientEmail,
           replyTo: email,
           subject: subject,

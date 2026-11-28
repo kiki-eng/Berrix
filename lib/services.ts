@@ -11,6 +11,33 @@ export interface Service {
 
 export const services: Service[] = [
   {
+    id: "mobile-apps",
+    title: "Mobile App Development",
+    slug: "mobile-app-development",
+    shortDescription: "Cross-platform iOS and Android apps built with React Native and published to both stores.",
+    description: "We design, build and launch mobile apps for iOS and Android from a single React Native codebase, backed by secure .NET APIs. From MVP to App Store and Google Play release, we handle the full journey so you can focus on your users.",
+    problems: [
+      "You need an app on both iOS and Android without paying for two teams",
+      "Your idea needs a working MVP to test with real users",
+      "An existing app is slow, buggy or hard to update",
+      "Your mobile app needs a reliable backend and admin dashboard"
+    ],
+    deliverables: [
+      "iOS and Android app from one React Native codebase",
+      "Backend API and database",
+      "Admin dashboard where needed",
+      "App Store and Google Play submission",
+      "Post-launch support and updates"
+    ],
+    tools: [
+      "React Native, Expo, TypeScript",
+      ".NET / ASP.NET Core, Node.js",
+      "SQL Server, PostgreSQL, MongoDB",
+      "Azure App Service, Firebase",
+      "App Store Connect, Google Play Console"
+    ]
+  },
+  {
     id: "custom-software",
     title: "Custom Software Solution",
     slug: "custom-software-development",

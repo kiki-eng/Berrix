@@ -14,12 +14,12 @@ export default function Footer() {
                 <Code className="w-6 h-6 text-primary-foreground relative z-10" strokeWidth={2.5} />
               </div>
               <div className="flex flex-col">
-                <h3 className="text-lg font-bold tracking-tight bg-gradient-to-r from-foreground via-emerald-400 to-primary bg-clip-text text-transparent leading-tight">Berrix</h3>
-                <span className="text-xs font-medium tracking-wide text-muted-foreground/80 leading-tight">Software Solution</span>
+                <h3 className="text-lg font-bold tracking-tight bg-gradient-to-r from-foreground via-emerald-400 to-primary bg-clip-text text-transparent leading-tight">theNookhq</h3>
+                <span className="text-xs font-medium tracking-wide text-muted-foreground/80 leading-tight">Software Studio &amp; Academy</span>
               </div>
             </div>
             <p className="text-sm text-muted-foreground">
-              Building scalable software solutions for modern businesses.
+              We build apps, automate work, and train the next generation of developers. Based in Toronto, working worldwide.
             </p>
           </div>
           <div className="space-y-4">
@@ -49,10 +49,28 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#why-berrix" className="hover:text-emerald-400 transition-colors flex items-center gap-2">
+                <Link href="/#about" className="hover:text-emerald-400 transition-colors flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/60" />
-                  Why Berrix
+                  About theNookhq
                 </Link>
+              </li>
+              <li>
+                <Link href="/#work" className="hover:text-teal-400 transition-colors flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-teal-400/60" />
+                  Our Work
+                </Link>
+              </li>
+              <li>
+                <Link href="/#academy" className="hover:text-emerald-400 transition-colors flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/60" />
+                  Academy
+                </Link>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/company/berrix-solution/" target="_blank" rel="noopener noreferrer" className="hover:text-teal-400 transition-colors flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-teal-400/60" />
+                  LinkedIn
+                </a>
               </li>
             </ul>
           </div>
@@ -68,11 +86,17 @@ export default function Footer() {
                   Book Consultation
                 </Link>
               </li>
+              <li>
+                <a href="https://wa.me/14168305630" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/60" />
+                  WhatsApp us
+                </a>
+              </li>
             </ul>
           </div>
         </div>
         <div className="mt-12 border-t pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Berrix Software Solutions. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} theNookhq. All rights reserved.</p>
         </div>
       </div>
     </footer>

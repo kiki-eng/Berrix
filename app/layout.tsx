@@ -8,8 +8,8 @@ import Footer from "@/components/layout/Footer";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Berrix Software Solutions | Building Scalable Software Solutions",
-  description: "Custom applications, Azure cloud, automation, and AI designed to solve real business problems.",
+  title: "theNookhq | App Development, Automation & Tech Academy",
+  description: "Toronto-based software studio and tech academy. We build mobile and web apps, automations and data dashboards for businesses, and train new developers through cohorts and 1-on-1 tutoring.",
 };
 
 export default function RootLayout({
