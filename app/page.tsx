@@ -20,20 +20,20 @@ export default function Home() {
         {/* Advanced animated background with technical patterns - Green theme */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           {/* Multi-green gradient orbs */}
-          <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-gradient-to-br from-primary/15 via-emerald-500/10 to-teal-400/10 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-tr from-primary/10 via-emerald-500/8 to-teal-400/8 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1.5s' }} />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-gradient-to-r from-primary/8 via-emerald-500/6 via-teal-400/4 to-primary/8 rounded-full blur-3xl" />
+          <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-gradient-to-br from-primary/15 via-amber-500/10 to-orange-400/10 rounded-full blur-3xl animate-pulse" />
+          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-tr from-primary/10 via-amber-500/8 to-orange-400/8 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1.5s' }} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-gradient-to-r from-primary/8 via-amber-500/6 via-orange-400/4 to-primary/8 rounded-full blur-3xl" />
           
           {/* Technical grid pattern with green tint */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,transparent_0%,rgba(34,197,94,0.03)_50%,transparent_100%),linear-gradient(to_bottom,transparent_0%,rgba(34,197,94,0.03)_50%,transparent_100%)] bg-[length:60px_60px] opacity-50" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,transparent_0%,rgba(245,158,11,0.03)_50%,transparent_100%),linear-gradient(to_bottom,transparent_0%,rgba(245,158,11,0.03)_50%,transparent_100%)] bg-[length:60px_60px] opacity-50" />
           
           {/* More sophisticated circuit-like lines */}
           <svg className="absolute inset-0 w-full h-full opacity-25" viewBox="0 0 1200 800" preserveAspectRatio="none">
             <defs>
               <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="rgba(34,197,94,0.2)" />
-                <stop offset="50%" stopColor="rgba(34,197,94,0.5)" />
-                <stop offset="100%" stopColor="rgba(34,197,94,0.2)" />
+                <stop offset="0%" stopColor="rgba(245,158,11,0.2)" />
+                <stop offset="50%" stopColor="rgba(245,158,11,0.5)" />
+                <stop offset="100%" stopColor="rgba(245,158,11,0.2)" />
               </linearGradient>
             </defs>
             <path d="M0,200 Q300,150 600,200 T1200,200" stroke="url(#lineGradient)" strokeWidth="1.5" fill="none" />
@@ -43,9 +43,9 @@ export default function Home() {
             <path d="M600,0 Q600,200 600,400 T600,800" stroke="url(#lineGradient)" strokeWidth="1.5" fill="none" />
             <path d="M1000,0 Q1000,200 1000,400 T1000,800" stroke="url(#lineGradient)" strokeWidth="1.5" fill="none" />
             {/* Connecting nodes */}
-            <circle cx="200" cy="200" r="3" fill="rgba(34,197,94,0.3)" />
-            <circle cx="600" cy="400" r="3" fill="rgba(34,197,94,0.3)" />
-            <circle cx="1000" cy="600" r="3" fill="rgba(34,197,94,0.3)" />
+            <circle cx="200" cy="200" r="3" fill="rgba(245,158,11,0.3)" />
+            <circle cx="600" cy="400" r="3" fill="rgba(245,158,11,0.3)" />
+            <circle cx="1000" cy="600" r="3" fill="rgba(245,158,11,0.3)" />
           </svg>
         </div>
         
@@ -60,18 +60,18 @@ export default function Home() {
                 We build apps,
               </span>
               <br />
-              <span className="bg-gradient-to-r from-primary via-emerald-500 to-teal-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-primary via-amber-500 to-orange-400 bg-clip-text text-transparent">
                 automate work, and train developers
               </span>
             </h1>
             <p className="text-lg text-muted-foreground sm:text-xl max-w-xl leading-relaxed mb-10">
-              theNookhq builds <span className="text-emerald-400 font-medium">mobile and web apps</span>, <span className="text-teal-400 font-medium">automations</span> and <span className="text-primary font-medium">data dashboards</span> for businesses, and runs <span className="text-emerald-400 font-semibold">tutoring and cohort programs</span> for people starting their software careers.
+              theNookhq builds <span className="text-foreground font-semibold">mobile and web apps</span>, <span className="text-foreground font-semibold">automations</span> and <span className="text-foreground font-semibold">data dashboards</span> for businesses, and runs <span className="text-amber-700 font-semibold">tutoring and cohort programs</span> for people starting their software careers.
             </p>
             <div className="flex flex-col gap-4 sm:flex-row">
-              <Button asChild size="lg" className="shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-emerald-500/40 transition-all hover:scale-105 bg-gradient-to-r from-primary via-emerald-500 to-primary hover:from-primary hover:via-emerald-500 hover:to-teal-400">
+              <Button asChild size="lg" className="shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-amber-500/40 transition-all hover:scale-105 bg-gradient-to-r from-primary via-amber-500 to-primary hover:from-primary hover:via-amber-500 hover:to-orange-400">
                 <Link href="/book-consultation">Book a consultation</Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="border-2 border-primary/30 hover:bg-emerald-500/10 hover:border-emerald-500/50 transition-all backdrop-blur-sm">
+              <Button asChild variant="outline" size="lg" className="border-2 border-primary/30 hover:bg-amber-500/10 hover:border-amber-500/50 transition-all backdrop-blur-sm">
                 <Link href="/#academy">Learn with us</Link>
               </Button>
             </div>
@@ -83,11 +83,11 @@ export default function Home() {
               {/* Main technical container - Dark theme with green accents */}
               <div className="relative p-8 rounded-3xl bg-gradient-to-br from-card via-card to-muted/30 border-2 border-primary/30 shadow-2xl backdrop-blur-xl overflow-hidden">
                 {/* Green technical grid */}
-                <div className="absolute inset-0 rounded-3xl bg-[linear-gradient(to_right,transparent_0%,rgba(34,197,94,0.08)_50%,transparent_100%),linear-gradient(to_bottom,transparent_0%,rgba(34,197,94,0.08)_50%,transparent_100%)] bg-[length:25px_25px] opacity-60" />
+                <div className="absolute inset-0 rounded-3xl bg-[linear-gradient(to_right,transparent_0%,rgba(245,158,11,0.08)_50%,transparent_100%),linear-gradient(to_bottom,transparent_0%,rgba(245,158,11,0.08)_50%,transparent_100%)] bg-[length:25px_25px] opacity-60" />
                 
                 {/* Multi-green corner gradients */}
-                <div className="absolute top-0 left-0 w-32 h-32 bg-gradient-to-br from-primary/15 via-emerald-500/10 to-transparent rounded-tl-3xl" />
-                <div className="absolute bottom-0 right-0 w-32 h-32 bg-gradient-to-tl from-teal-400/15 via-primary/10 to-transparent rounded-br-3xl" />
+                <div className="absolute top-0 left-0 w-32 h-32 bg-gradient-to-br from-primary/15 via-amber-500/10 to-transparent rounded-tl-3xl" />
+                <div className="absolute bottom-0 right-0 w-32 h-32 bg-gradient-to-tl from-orange-400/15 via-primary/10 to-transparent rounded-br-3xl" />
                 
                 {/* Code terminal-like interface */}
                 <div className="relative space-y-3 z-10">
@@ -111,7 +111,7 @@ export default function Home() {
                       <code className="text-foreground/95 flex-1">az deployment create --template app-service</code>
                     </div>
                     <div className="flex items-start gap-3 p-3.5 rounded-lg bg-primary/10 border border-primary/20 backdrop-blur-sm ml-8 shadow-sm hover:bg-primary/15 transition-colors">
-                      <span className="text-green-500 font-bold">✓</span>
+                      <span className="text-amber-600 font-bold">✓</span>
                       <code className="text-foreground/95 flex-1">Deployment successful: client-app-prod</code>
                     </div>
                     <div className="flex items-start gap-3 p-3.5 rounded-lg bg-primary/10 border border-primary/20 backdrop-blur-sm ml-16 shadow-sm hover:bg-primary/15 transition-colors">
@@ -123,7 +123,7 @@ export default function Home() {
                   {/* Enhanced status indicators - Multi-green theme */}
                   <div className="flex items-center gap-6 pt-3 border-t border-primary/30">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shadow-sm shadow-emerald-500/50" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse shadow-sm shadow-amber-500/50" />
                       <span className="text-xs text-muted-foreground font-mono font-semibold">Production</span>
                     </div>
                     <div className="flex items-center gap-2.5">
@@ -131,21 +131,21 @@ export default function Home() {
                       <span className="text-xs text-muted-foreground font-mono font-semibold">Azure</span>
                     </div>
                     <div className="flex items-center gap-2.5">
-                      <div className="w-2.5 h-2.5 rounded-full bg-teal-400 animate-pulse shadow-sm shadow-teal-400/50" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-orange-400 animate-pulse shadow-sm shadow-orange-400/50" />
                       <span className="text-xs text-muted-foreground font-mono font-semibold">Active</span>
                     </div>
                   </div>
                 </div>
                 
                 {/* Enhanced floating technical icons with multi-green gradients */}
-                <div className="absolute -top-6 -right-6 w-20 h-20 rounded-2xl bg-gradient-to-br from-primary/25 via-emerald-500/20 to-primary/15 backdrop-blur-md border-2 border-emerald-500/35 flex items-center justify-center shadow-2xl shadow-emerald-500/20 hover:scale-110 transition-transform z-20">
-                  <Cloud className="w-10 h-10 text-primary group-hover:text-emerald-400 transition-colors" />
+                <div className="absolute -top-6 -right-6 w-20 h-20 rounded-2xl bg-gradient-to-br from-primary/25 via-amber-500/20 to-primary/15 backdrop-blur-md border-2 border-amber-500/35 flex items-center justify-center shadow-2xl shadow-amber-500/20 hover:scale-110 transition-transform z-20">
+                  <Cloud className="w-10 h-10 text-primary group-hover:text-amber-600 transition-colors" />
                 </div>
-                <div className="absolute -bottom-6 -left-6 w-20 h-20 rounded-2xl bg-gradient-to-br from-primary/25 via-teal-400/20 to-primary/15 backdrop-blur-md border-2 border-teal-400/35 flex items-center justify-center shadow-2xl shadow-teal-400/20 hover:scale-110 transition-transform z-20">
-                  <Code className="w-10 h-10 text-primary group-hover:text-teal-400 transition-colors" />
+                <div className="absolute -bottom-6 -left-6 w-20 h-20 rounded-2xl bg-gradient-to-br from-primary/25 via-orange-400/20 to-primary/15 backdrop-blur-md border-2 border-orange-400/35 flex items-center justify-center shadow-2xl shadow-orange-400/20 hover:scale-110 transition-transform z-20">
+                  <Code className="w-10 h-10 text-primary group-hover:text-pink-600 transition-colors" />
                 </div>
-                <div className="absolute top-1/2 -right-8 w-16 h-16 rounded-xl bg-gradient-to-br from-primary/20 via-emerald-500/15 to-primary/10 backdrop-blur-md border border-emerald-500/25 flex items-center justify-center shadow-xl hover:scale-110 transition-transform z-20">
-                  <Shield className="w-8 h-8 text-primary/90 group-hover:text-emerald-400 transition-colors" />
+                <div className="absolute top-1/2 -right-8 w-16 h-16 rounded-xl bg-gradient-to-br from-primary/20 via-amber-500/15 to-primary/10 backdrop-blur-md border border-amber-500/25 flex items-center justify-center shadow-xl hover:scale-110 transition-transform z-20">
+                  <Shield className="w-8 h-8 text-primary/90 group-hover:text-amber-600 transition-colors" />
                 </div>
               </div>
               
@@ -176,7 +176,7 @@ export default function Home() {
         <div className="relative">
           <FadeIn className="mb-20 text-center">
             <div className="inline-flex items-center rounded-full border border-primary/30 bg-card/50 backdrop-blur-md px-5 py-2 text-sm mb-8 shadow-lg">
-              <span className="text-foreground font-semibold">What we <span className="text-emerald-400">offer</span></span>
+              <span className="text-foreground font-semibold">What we <span className="text-amber-600">offer</span></span>
             </div>
             <h2 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl mb-6">
               <span className="bg-gradient-to-r from-foreground via-foreground to-foreground/80 bg-clip-text text-transparent">
@@ -184,7 +184,7 @@ export default function Home() {
               </span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Comprehensive solutions with <span className="text-emerald-400 font-semibold">enterprise-grade security</span> to help your business grow and scale.
+              Comprehensive solutions with <span className="text-amber-600 font-semibold">enterprise-grade security</span> to help your business grow and scale.
             </p>
           </FadeIn>
           <StaggerChildren className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -193,22 +193,22 @@ export default function Home() {
               return (
                 <StaggerItem key={service.id}>
                   <Link href={`/services/${service.slug}`} className="block group">
-                    <Card className="group-hover:shadow-2xl group-hover:shadow-emerald-500/10 group-hover:border-emerald-500/30 transition-all duration-500 cursor-pointer h-full border-2 border-primary/20 group-hover:border-gradient-to-r group-hover:from-primary group-hover:via-emerald-500 group-hover:to-teal-400 bg-card relative overflow-hidden">
+                    <Card className="group-hover:shadow-2xl group-hover:shadow-amber-500/10 group-hover:border-amber-500/30 transition-all duration-500 cursor-pointer h-full border-2 border-primary/20 group-hover:border-gradient-to-r group-hover:from-primary group-hover:via-amber-500 group-hover:to-orange-400 bg-card relative overflow-hidden">
                       <CardHeader className="p-6">
                         {/* Circular green icon with two-tone green like Vitech Studio */}
-                        <div className="w-16 h-16 rounded-full bg-emerald-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 shadow-lg shadow-emerald-400/30 group-hover:shadow-emerald-500/40 border-2 border-emerald-500/30">
+                        <div className="w-16 h-16 rounded-full bg-amber-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 shadow-lg shadow-amber-400/30 group-hover:shadow-amber-500/40 border-2 border-amber-500/30">
                           <Icon className="w-8 h-8 text-primary-foreground" strokeWidth={2} />
                         </div>
                         
-                        <CardTitle className="text-xl mb-3 font-bold text-foreground group-hover:text-emerald-400 transition-colors">{service.title}</CardTitle>
+                        <CardTitle className="text-xl mb-3 font-bold text-foreground group-hover:text-amber-600 transition-colors">{service.title}</CardTitle>
                         <CardDescription className="text-sm text-muted-foreground mb-4 leading-relaxed">
                           {service.shortDescription.split(' ').map((word, idx) => {
                             if (word.includes('Tailored') || word.includes('Azure') || word.includes('Streamline') || word.includes('Secure') || word.includes('Intelligent') || word.includes('Turn')) {
                               return <span key={idx} className="text-primary font-medium">{word} </span>;
                             } else if (word.includes('applications') || word.includes('architecture') || word.includes('workflows') || word.includes('access') || word.includes('automation') || word.includes('data')) {
-                              return <span key={idx} className="text-emerald-400/90">{word} </span>;
+                              return <span key={idx} className="text-amber-600/90">{word} </span>;
                             } else if (word.includes('scale') || word.includes('secure') || word.includes('reliable') || word.includes('efficient') || word.includes('insights')) {
-                              return <span key={idx} className="text-teal-400/90">{word} </span>;
+                              return <span key={idx} className="text-pink-600/90">{word} </span>;
                             }
                             return <span key={idx}>{word} </span>;
                           })}
@@ -216,9 +216,9 @@ export default function Home() {
                         <CardDescription className="text-sm text-muted-foreground/80 leading-relaxed">
                           {service.description.split(' ').slice(0, 15).map((word, idx) => {
                             if (word.includes('custom') || word.includes('Azure') || word.includes('Microsoft') || word.includes('modern') || word.includes('automation') || word.includes('data')) {
-                              return <span key={idx} className="text-emerald-400/70">{word} </span>;
+                              return <span key={idx} className="text-amber-600/70">{word} </span>;
                             } else if (word.includes('scalable') || word.includes('secure') || word.includes('reliable') || word.includes('efficient')) {
-                              return <span key={idx} className="text-teal-400/70">{word} </span>;
+                              return <span key={idx} className="text-pink-600/70">{word} </span>;
                             }
                             return <span key={idx}>{word} </span>;
                           })}
@@ -226,7 +226,7 @@ export default function Home() {
                         </CardDescription>
                       </CardHeader>
                       <CardContent className="p-6 pt-0">
-                        <Button asChild className="w-full bg-emerald-500 hover:bg-emerald-400 text-primary-foreground shadow-lg hover:shadow-xl hover:shadow-emerald-500/30 transition-all">
+                        <Button asChild className="w-full bg-amber-500 hover:bg-amber-400 text-primary-foreground shadow-lg hover:shadow-xl hover:shadow-amber-500/30 transition-all">
                           <span>Get Started</span>
                         </Button>
                       </CardContent>
@@ -248,7 +248,7 @@ export default function Home() {
             </div>
             <h2 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl mb-6">
               <span className="text-foreground">Products we have </span>
-              <span className="bg-gradient-to-r from-primary via-emerald-500 to-teal-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-primary via-amber-500 to-orange-400 bg-clip-text text-transparent">
                 built.
               </span>
             </h2>
@@ -291,7 +291,7 @@ export default function Home() {
                     loading="lazy"
                   />
                   <div className="p-6">
-                    <div className="text-xs font-semibold uppercase tracking-wide text-emerald-400 mb-2">{project.type}</div>
+                    <div className="text-xs font-semibold uppercase tracking-wide text-amber-600 mb-2">{project.type}</div>
                     <h3 className="text-xl font-semibold text-foreground mb-2">{project.name}</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-4">{project.description}</p>
                     <div className="flex flex-wrap gap-2">
@@ -320,7 +320,7 @@ export default function Home() {
             <h2 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl mb-6">
               <span className="text-foreground">Start your software</span>
               <br />
-              <span className="bg-gradient-to-r from-primary via-emerald-500 to-teal-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-primary via-amber-500 to-orange-400 bg-clip-text text-transparent">
                 career with us.
               </span>
             </h2>
@@ -333,7 +333,7 @@ export default function Home() {
               <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:shadow-xl transition-all">
                 <a href={ACADEMY_URL} target="_blank" rel="noopener noreferrer">Apply for the next cohort</a>
               </Button>
-              <Button asChild variant="outline" size="lg" className="border-2 border-primary/30 hover:bg-emerald-500/10 hover:border-emerald-500/50">
+              <Button asChild variant="outline" size="lg" className="border-2 border-primary/30 hover:bg-amber-500/10 hover:border-amber-500/50">
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Book a tutoring session</a>
               </Button>
             </div>
@@ -360,7 +360,7 @@ export default function Home() {
               const Icon = item.icon;
               return (
                 <StaggerItem key={item.title}>
-                  <Card className="border-2 border-primary/20 bg-card p-6 hover:border-emerald-500/30 hover:shadow-xl transition-all duration-500">
+                  <Card className="border-2 border-primary/20 bg-card p-6 hover:border-amber-500/30 hover:shadow-xl transition-all duration-500">
                     <div className="flex gap-5">
                       <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                         <Icon className="w-6 h-6 text-primary" />
@@ -382,8 +382,8 @@ export default function Home() {
       <section id="how-it-works" className="relative container py-24 my-24 overflow-hidden">
         {/* Advanced technical background */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-muted/40 to-primary/8 rounded-3xl" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(34,197,94,0.12),transparent_70%)] rounded-3xl" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,transparent_0%,rgba(34,197,94,0.03)_50%,transparent_100%)] bg-[length:80px_80px] rounded-3xl opacity-60" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(245,158,11,0.12),transparent_70%)] rounded-3xl" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,transparent_0%,rgba(245,158,11,0.03)_50%,transparent_100%)] bg-[length:80px_80px] rounded-3xl opacity-60" />
         
         {/* Circuit-like decorative lines */}
         <svg className="absolute inset-0 w-full h-full rounded-3xl opacity-10" viewBox="0 0 800 600" preserveAspectRatio="none">
@@ -443,7 +443,7 @@ export default function Home() {
                           <Icon className="w-7 h-7 text-primary" />
                         </div>
                         <div className="flex-1">
-                          <div className="text-sm font-medium bg-gradient-to-r from-primary via-emerald-500 to-teal-400 bg-clip-text text-transparent mb-1">{item.step}</div>
+                          <div className="text-sm font-medium bg-gradient-to-r from-primary via-amber-500 to-orange-400 bg-clip-text text-transparent mb-1">{item.step}</div>
                           <CardTitle className="text-xl mb-2">{item.title}</CardTitle>
                           <CardDescription className="text-base leading-relaxed">{item.description}</CardDescription>
                         </div>
@@ -461,21 +461,21 @@ export default function Home() {
       <section id="about" className="container py-24 relative overflow-hidden scroll-mt-20">
         {/* Advanced background decoration */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/8 to-transparent pointer-events-none" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(34,197,94,0.10),transparent_50%)] pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,transparent_0%,rgba(34,197,94,0.02)_50%,transparent_100%)] bg-[length:100px_100px] pointer-events-none opacity-40" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(245,158,11,0.10),transparent_50%)] pointer-events-none" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,transparent_0%,rgba(245,158,11,0.02)_50%,transparent_100%)] bg-[length:100px_100px] pointer-events-none opacity-40" />
         
         <div className="relative max-w-4xl mx-auto">
           <FadeIn className="mb-20 text-center">
             <div className="inline-flex items-center rounded-full border border-primary/20 bg-background/70 backdrop-blur-md px-5 py-2 text-sm mb-8 shadow-lg">
-              <span className="text-foreground font-semibold">Why <span className="text-emerald-400">choose</span> <span className="text-teal-400">us</span></span>
+              <span className="text-foreground font-semibold">Why <span className="text-amber-600">choose</span> <span className="text-pink-600">us</span></span>
             </div>
             <h2 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl mb-6">
-              <span className="bg-gradient-to-r from-foreground via-emerald-400 to-primary bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-foreground via-amber-400 to-primary bg-clip-text text-transparent">
                 Why theNookhq
               </span>
             </h2>
             <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-              What sets us apart in delivering <span className="text-emerald-400 font-medium">software solutions</span>.
+              What sets us apart in delivering <span className="text-amber-600 font-medium">software solutions</span>.
             </p>
           </FadeIn>
           
@@ -483,31 +483,31 @@ export default function Home() {
           <FadeIn delay={0.1} className="mb-16">
             <Card className="border-2 border-primary/20 bg-gradient-to-br from-background via-muted/10 to-background p-8 md:p-12 relative overflow-hidden">
               {/* Decorative background elements */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-emerald-500/5 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-amber-500/5 pointer-events-none" />
               <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute bottom-0 left-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
               
               <div className="relative z-10">
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary via-emerald-500 to-teal-400 flex items-center justify-center shadow-lg">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary via-amber-500 to-orange-400 flex items-center justify-center shadow-lg">
                     <Users className="w-6 h-6 text-primary-foreground" />
                   </div>
-                  <h3 className="text-2xl font-bold bg-gradient-to-r from-foreground via-emerald-400 to-primary bg-clip-text text-transparent">
+                  <h3 className="text-2xl font-bold bg-gradient-to-r from-foreground via-amber-400 to-primary bg-clip-text text-transparent">
                     About theNookhq
                   </h3>
                 </div>
                 <div className="space-y-5 text-base md:text-lg leading-relaxed text-muted-foreground">
                   <p>
-                    <span className="text-foreground font-semibold">theNookhq</span> is a <span className="text-emerald-400 font-medium">Toronto-based software studio and tech academy</span>. We help businesses turn ideas into working products, from <span className="text-primary font-medium">mobile and web apps</span> to <span className="text-teal-400 font-medium">workflow automation</span>, <span className="text-emerald-400 font-medium">cloud infrastructure</span> and <span className="text-primary font-medium">data dashboards</span>.
+                    <span className="text-foreground font-semibold">theNookhq</span> is a <span className="text-amber-600 font-medium">Toronto-based software studio and tech academy</span>. We help businesses turn ideas into working products, from <span className="text-primary font-medium">mobile and web apps</span> to <span className="text-pink-600 font-medium">workflow automation</span>, <span className="text-amber-600 font-medium">cloud infrastructure</span> and <span className="text-primary font-medium">data dashboards</span>.
                   </p>
                   <p>
-                    theNookhq is led by a <span className="text-emerald-400 font-medium">senior software engineer</span> with enterprise experience across companies including <span className="text-foreground font-semibold">Amazon</span> and <span className="text-foreground font-semibold">JFE Shoji Power Canada</span>, and is <span className="text-primary font-semibold">Microsoft Certified: Azure Developer Associate</span>. That same production experience shapes how we build for clients and how we teach.
+                    theNookhq is led by a <span className="text-amber-600 font-medium">senior software engineer</span> with enterprise experience across companies including <span className="text-foreground font-semibold">Amazon</span> and <span className="text-foreground font-semibold">JFE Shoji Power Canada</span>, and is <span className="text-primary font-semibold">Microsoft Certified: Azure Developer Associate</span>. That same production experience shapes how we build for clients and how we teach.
                   </p>
                   <p>
-                    Alongside client work, <span className="text-teal-400 font-medium">theNookhq Academy</span> trains the next generation of developers through cohorts, 1-on-1 tutoring and career preparation, so every learner is taught by people who build real software every day.
+                    Alongside client work, <span className="text-pink-600 font-medium">theNookhq Academy</span> trains the next generation of developers through cohorts, 1-on-1 tutoring and career preparation, so every learner is taught by people who build real software every day.
                   </p>
                   <p>
-                    We believe in <span className="text-emerald-400 font-medium">clear communication</span>, <span className="text-teal-400 font-medium">honest timelines</span>, and building <span className="text-primary font-semibold">long-term relationships</span> with the people and businesses we work with.
+                    We believe in <span className="text-amber-600 font-medium">clear communication</span>, <span className="text-pink-600 font-medium">honest timelines</span>, and building <span className="text-primary font-semibold">long-term relationships</span> with the people and businesses we work with.
                   </p>
                 </div>
               </div>
@@ -550,23 +550,23 @@ export default function Home() {
               const Icon = item.icon;
               return (
               <StaggerItem key={item.title}>
-                <Card className="border-2 border-primary/15 hover:border-emerald-500/30 hover:shadow-xl hover:shadow-emerald-500/10 transition-all duration-500 relative overflow-hidden bg-gradient-to-br from-background to-muted/20 group">
+                <Card className="border-2 border-primary/15 hover:border-amber-500/30 hover:shadow-xl hover:shadow-amber-500/10 transition-all duration-500 relative overflow-hidden bg-gradient-to-br from-background to-muted/20 group">
                   {/* Technical overlay */}
                   <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   
                   <CardHeader className="pb-4 relative z-10">
                     <div className="flex gap-5">
-                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/20 via-emerald-500/20 to-teal-400/20 flex items-center justify-center flex-shrink-0 group-hover:from-primary/30 group-hover:via-emerald-500/30 group-hover:to-teal-400/30 group-hover:scale-110 transition-all duration-500 border border-primary/20 group-hover:border-emerald-500/30 shadow-lg">
-                        <Icon className="h-7 w-7 text-primary group-hover:text-teal-400 transition-colors" />
+                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/20 via-amber-500/20 to-orange-400/20 flex items-center justify-center flex-shrink-0 group-hover:from-primary/30 group-hover:via-amber-500/30 group-hover:to-orange-400/30 group-hover:scale-110 transition-all duration-500 border border-primary/20 group-hover:border-amber-500/30 shadow-lg">
+                        <Icon className="h-7 w-7 text-primary group-hover:text-pink-600 transition-colors" />
                       </div>
                       <div className="flex-1">
                         <CardTitle className="text-lg mb-2 font-bold group-hover:text-primary transition-colors">
                           {item.title.split(' ').map((word, idx) => {
                             const cleanWord = word.replace(/[.,]/g, '');
                             if (cleanWord === 'Senior-level' || cleanWord === 'Azure-first' || cleanWord === 'Security' || cleanWord === 'Scalable' || cleanWord === 'Long-term') {
-                              return <span key={idx} className="text-emerald-400">{word} </span>;
+                              return <span key={idx} className="text-amber-600">{word} </span>;
                             } else if (cleanWord === 'engineering' || cleanWord === 'architecture' || cleanWord === 'maintainable' || cleanWord === 'partnership') {
-                              return <span key={idx} className="text-teal-400/90">{word} </span>;
+                              return <span key={idx} className="text-pink-600/90">{word} </span>;
                             }
                             return <span key={idx}>{word} </span>;
                           })}
@@ -575,9 +575,9 @@ export default function Home() {
                           {item.description.split(' ').map((word, idx) => {
                             const cleanWord = word.toLowerCase().replace(/[.,]/g, '');
                             if (cleanWord.includes('scalable') || cleanWord.includes('secure') || cleanWord.includes('production')) {
-                              return <span key={idx} className="text-teal-400/80">{word} </span>;
+                              return <span key={idx} className="text-pink-600/80">{word} </span>;
                             } else if (cleanWord.includes('experience') || cleanWord.includes('azure') || cleanWord.includes('security')) {
-                              return <span key={idx} className="text-emerald-400/80">{word} </span>;
+                              return <span key={idx} className="text-amber-600/80">{word} </span>;
                             } else if (cleanWord.includes('systems') || cleanWord.includes('solutions') || cleanWord.includes('partnership')) {
                               return <span key={idx} className="text-primary/80">{word} </span>;
                             }
@@ -601,24 +601,24 @@ export default function Home() {
       {/* Consultation CTA */}
       <section className="container py-24">
         <FadeIn>
-          <div className="relative rounded-3xl bg-gradient-to-br from-primary via-primary to-primary/90 p-12 md:p-16 text-center text-primary-foreground overflow-hidden shadow-2xl">
+          <div className="relative rounded-3xl bg-secondary p-12 md:p-16 text-center text-secondary-foreground overflow-hidden shadow-2xl">
             {/* Animated background pattern */}
             <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-20" />
             <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent" />
             
             {/* Floating decorative elements */}
-            <div className="absolute top-4 right-4 w-32 h-32 rounded-full bg-white/10 blur-2xl animate-pulse" />
-            <div className="absolute bottom-4 left-4 w-24 h-24 rounded-full bg-white/10 blur-2xl animate-pulse" style={{ animationDelay: '1s' }} />
+            <div className="absolute top-4 right-4 w-32 h-32 rounded-full bg-amber-400/10 blur-2xl animate-pulse" />
+            <div className="absolute bottom-4 left-4 w-24 h-24 rounded-full bg-amber-400/10 blur-2xl animate-pulse" style={{ animationDelay: '1s' }} />
             
             <div className="relative">
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl mb-4">
                 Ready to get started?
               </h2>
-              <p className="mt-4 text-lg text-primary-foreground/90 max-w-2xl mx-auto leading-relaxed">
-                Book a <span className="text-white font-semibold">free consultation</span> to discuss how we can help solve your <span className="text-emerald-200 font-medium">business challenges</span>.
+              <p className="mt-4 text-lg text-secondary-foreground/80 max-w-2xl mx-auto leading-relaxed">
+                Book a <span className="text-amber-400 font-semibold">free consultation</span> to talk about your app, automation or data project, or <a href="#academy" className="text-amber-400 font-semibold underline-offset-4 hover:underline">join the Academy</a>.
               </p>
               <div className="mt-10">
-                <Button asChild size="lg" variant="secondary" className="shadow-xl hover:shadow-2xl hover:shadow-emerald-500/30 transition-all hover:scale-105 bg-white text-primary hover:bg-white/90 border-2 border-emerald-500/20 hover:border-emerald-500/40">
+                <Button asChild size="lg" variant="secondary" className="shadow-xl hover:shadow-2xl hover:shadow-amber-500/30 transition-all hover:scale-105 bg-primary text-primary-foreground hover:bg-primary/90 border-2 border-amber-400/40">
                   <Link href="/book-consultation">Book a consultation</Link>
                 </Button>
               </div>

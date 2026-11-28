@@ -63,13 +63,13 @@ export default function BookConsultationPage() {
       <div className="container py-24">
         <div className="max-w-2xl mx-auto text-center">
           <div className="mb-8">
-            <CheckCircle2 className="h-16 w-16 text-emerald-500 mx-auto mb-4" />
+            <CheckCircle2 className="h-16 w-16 text-amber-600 mx-auto mb-4" />
             <h1 className="text-4xl font-bold tracking-tight mb-4">Request Received</h1>
             <p className="text-lg text-muted-foreground">
               We&apos;ve received your consultation request. Our team will reach out to you shortly to schedule your free consultation.
             </p>
           </div>
-          <Button asChild className="bg-emerald-500 hover:bg-emerald-400">
+          <Button asChild className="bg-amber-500 hover:bg-amber-400">
             <a href="/">Return to home</a>
           </Button>
         </div>
@@ -193,7 +193,7 @@ export default function BookConsultationPage() {
                 type="submit" 
                 disabled={quickForm.formState.isSubmitting} 
                 size="lg"
-                className="bg-emerald-500 hover:bg-emerald-400 text-primary-foreground shadow-lg hover:shadow-xl transition-all w-full md:w-auto px-12"
+                className="bg-amber-500 hover:bg-amber-400 text-primary-foreground shadow-lg hover:shadow-xl transition-all w-full md:w-auto px-12"
               >
                 {quickForm.formState.isSubmitting ? "Submitting..." : "Get an Appointment"}
               </Button>
