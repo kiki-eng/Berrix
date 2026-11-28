@@ -4,27 +4,27 @@
 
 @layer base {
   :root {
-    /* theNookhq brand (matches thenookhq.vercel.app): cream, navy, soft yellow */
-    --background: 40 100% 98%;          /* warm cream #FFFBF3 */
+    /* theNookhq palette (from thenookhq.vercel.app) */
+    --background: 40 100% 95%;          /* cream #FFF7E6 */
     --foreground: 221 39% 11%;          /* navy #111827 */
     --card: 0 0% 100%;
     --card-foreground: 221 39% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 221 39% 11%;
-    --primary: 42 92% 64%;              /* soft yellow #F7C74F */
+    --primary: 43 96% 56%;              /* yellow #FBBF24 */
     --primary-foreground: 221 39% 11%;
-    --secondary: 40 60% 94%;
+    --secondary: 330 100% 97%;          /* light pink #FFF0F6 */
     --secondary-foreground: 221 39% 11%;
-    --muted: 40 60% 94%;
+    --muted: 40 70% 91%;
     --muted-foreground: 220 9% 38%;
-    --accent: 40 60% 94%;
+    --accent: 330 100% 97%;
     --accent-foreground: 221 39% 11%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-    --border: 38 35% 87%;
-    --input: 38 35% 87%;
-    --ring: 42 92% 50%;
-    --radius: 0.625rem;
+    --border: 36 40% 85%;
+    --input: 36 40% 85%;
+    --ring: 330 79% 58%;                /* pink #E83E8C */
+    --radius: 0.5rem;
   }
 }
 

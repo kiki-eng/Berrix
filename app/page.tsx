@@ -1,178 +1,191 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { services } from "@/lib/services";
-import { serviceIcons } from "@/lib/service-icons";
-import ScrollToHash from "@/components/ScrollToHash";
+import { Code, Cloud, Zap, Shield, Calendar, Target, Rocket, TrendingUp, Users, Lock, Smartphone } from "lucide-react";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { StaggerChildren, StaggerItem } from "@/components/animations/StaggerChildren";
-import { Hero } from "@/components/home/Hero";
-import { AcademyTracks } from "@/components/home/AcademyTracks";
-import { ProcessTimeline } from "@/components/home/ProcessTimeline";
-import { Marquee } from "@/components/motion/Marquee";
-import { ArrowRight, Building2, Check, Code, User, Users } from "lucide-react";
+import ScrollToHash from "@/components/ScrollToHash";
+import { serviceIcons } from "@/lib/service-icons";
 
-const ACADEMY_URL = "https://thenookhq.vercel.app/programs";
-const WHATSAPP_URL = "https://wa.me/14168305630";
-
-const technologies = [
-  "Microsoft Azure",
-  "AWS",
-  "GitHub Copilot",
-  "Azure OpenAI",
-  "Power BI",
-  "Databricks",
-  "Python",
-  "SQL",
-  "React",
-  "React Native",
-  ".NET",
-  "Node.js",
-  "DevOps",
-  "AZ-900",
-  "AZ-204",
-  "AI-900",
-  "PL-300",
-];
-
-const formats = [
-  {
-    title: "Cohorts",
-    description: "Learn alongside a small group on a structured schedule, with live sessions, projects and mentorship.",
-    icon: Users,
-    tint: "bg-nook-yellow-soft text-nook-yellow-dark",
-  },
-  {
-    title: "1-on-1 tutoring",
-    description: "Personal sessions built around your coursework, certification exam or career goal.",
-    icon: User,
-    tint: "bg-nook-pink-soft text-nook-pink",
-  },
-  {
-    title: "Team training",
-    description: "Upskill your staff in cloud, AI, GitHub Copilot or data with training tailored to your organization.",
-    icon: Building2,
-    tint: "bg-nook-cyan-soft text-nook-cyan",
-  },
-];
-
-const tints = [
-  "bg-nook-yellow-soft text-nook-yellow-dark",
-  "bg-nook-pink-soft text-nook-pink",
-  "bg-nook-cyan-soft text-nook-cyan",
-];
-
-const work = [
-  {
-    name: "Klefi",
-    type: "Mobile & web marketplace",
-    description:
-      "On-demand services app for same-day delivery, auto detailing and vehicle maintenance, with iOS and Android apps, a web app and backend APIs.",
-    image: "/work/klefi.jpg",
-    tags: ["React Native", "React", ".NET"],
-  },
-  {
-    name: "750hrs Tracker",
-    type: "SaaS platform",
-    description: "Time tracking and property management platform for real estate professionals, deployed on Azure.",
-    image: "/work/750hrs-tracker.jpg",
-    tags: ["React", ".NET Core", "SQL Server"],
-  },
-  {
-    name: "VolunteerBridge",
-    type: "NGO web platform",
-    description:
-      "Web app connecting volunteers with NGOs, with separate accounts for volunteers and organizations to post and manage opportunities.",
-    image: "/work/volunteerbridge.jpg",
-    tags: ["Web app", "JavaScript"],
-  },
-];
-
-const reasons = [
-  "Taught by practitioners who build real products for real clients",
-  "Hands-on labs and projects, not just slides",
-  "Certification-focused preparation for Microsoft, AWS and GitHub exams",
-  "Clear quotes and honest timelines for every client project",
-  "You own your code, accounts and documentation",
-  "Based in Toronto, working with learners and clients worldwide",
-];
-
-function SectionHeading({ label, title, children }: { label: string; title: string; children?: React.ReactNode }) {
-  return (
-    <FadeIn className="mb-12 max-w-2xl">
-      <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand">{label}</p>
-      <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
-      {children && <p className="text-lg leading-relaxed text-muted-foreground">{children}</p>}
-    </FadeIn>
-  );
-}
+const ACADEMY_URL = "https://thenookhq.vercel.app";
 
 export default function Home() {
   return (
     <>
       <ScrollToHash />
-      <Hero />
-
-      {/* Technologies marquee */}
-      <section className="border-b border-border bg-card py-5" aria-label="Technologies and certifications we teach and use">
-        <Marquee items={technologies} />
-      </section>
-
-      {/* Academy */}
-      <section id="academy" className="scroll-mt-16 border-b border-border">
-        <div className="container py-20 md:py-28">
-          <SectionHeading label="theNookhq Academy" title="Training for the jobs tech actually needs">
-            Whether you are starting out, switching careers, or preparing for a certification, our
-            tracks combine live teaching with hands-on projects so you can prove what you know.
-          </SectionHeading>
-
-          <StaggerChildren className="mb-14 grid gap-5 md:grid-cols-3">
-            {formats.map((format) => {
-              const Icon = format.icon;
-              return (
-                <StaggerItem key={format.title}>
-                  <div className="h-full rounded-xl border border-border bg-card p-6 transition-transform duration-300 hover:-translate-y-1">
-                    <span className={`mb-5 flex h-11 w-11 items-center justify-center rounded-lg ${format.tint}`}>
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <h3 className="mb-2 text-lg font-semibold">{format.title}</h3>
-                    <p className="text-sm leading-relaxed text-muted-foreground">{format.description}</p>
+      {/* Hero Section - Dark Theme */}
+      <section className="relative container py-24 md:py-32 overflow-hidden min-h-[90vh] flex items-center bg-background">
+ {/* Advanced animated background with technical patterns - Green theme */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          
+          
+          {/* More sophisticated circuit-like lines */}
+        </div>
+        
+        <div className="relative grid lg:grid-cols-2 gap-16 items-center z-10">
+          <FadeIn className="max-w-2xl">
+            <div className="inline-flex items-center rounded-full border border-primary/30 bg-card/50 backdrop-blur-md px-4 py-1.5 text-sm mb-8 shadow-lg">
+              <span className="w-2 h-2 bg-primary rounded-full mr-2" />
+              <span className="text-foreground font-medium">Trusted by modern businesses</span>
+            </div>
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl mb-6 leading-tight">
+              <span className="text-foreground">
+                Building scalable software
+              </span>
+              <br />
+              <span className="text-pink-600">
+                solutions for modern businesses
+              </span>
+            </h1>
+            <p className="text-lg text-muted-foreground sm:text-xl max-w-xl leading-relaxed mb-10">
+              Custom applications, <span className="text-pink-600 font-medium">Azure cloud</span>, <span className="text-cyan-600 font-medium">automation</span>, <span className="text-pink-600 font-medium">AI</span>, and <span className="text-pink-600 font-semibold">enterprise-grade security</span> designed to solve real business problems with <span className="text-cyan-600 font-semibold">complete data protection</span>.
+            </p>
+            <div className="flex flex-col gap-4 sm:flex-row">
+              <Button asChild size="lg" className="shadow-xl hover:shadow-2xl transition-all hover:scale-105 ">
+ <Link href="/book-consultation">Book a consultation</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="border-2 border-primary/30 hover:bg-pink-500/10 hover:border-pink-500/50 transition-all backdrop-blur-sm">
+                <a href={ACADEMY_URL}>Explore the Academy</a>
+              </Button>
+            </div>
+          </FadeIn>
+          
+          {/* Advanced Technical Visual Element */}
+          <FadeIn delay={0.2} className="hidden lg:block relative">
+            <div className="relative">
+              {/* Main technical container - Dark theme with green accents */}
+              <div className="relative p-8 rounded-3xl bg-card border-2 border-primary/30 shadow-2xl backdrop-blur-xl overflow-hidden">
+                
+                {/* Multi-green corner gradients */}
+                
+                {/* Code terminal-like interface */}
+                <div className="relative space-y-3 z-10">
+                  {/* Enhanced terminal header */}
+                  <div className="flex items-center justify-between gap-2 pb-3 border-b border-primary/25">
+                    <div className="flex items-center gap-3">
+                      <div className="flex gap-1.5">
+                        <div className="w-3 h-3 rounded-full bg-red-500/90 shadow-sm" />
+                        <div className="w-3 h-3 rounded-full bg-yellow-500/90 shadow-sm" />
+                        <div className="w-3 h-3 rounded-full bg-green-500/90 shadow-sm" />
+                      </div>
+                      <span className="text-xs text-muted-foreground ml-2 font-mono font-semibold">thenookhq@azure:~</span>
+                    </div>
+                    <div className="text-xs text-muted-foreground font-mono">v2.4.1</div>
                   </div>
-                </StaggerItem>
-              );
-            })}
-          </StaggerChildren>
-
-          <FadeIn>
-            <AcademyTracks academyUrl={ACADEMY_URL} contactUrl={WHATSAPP_URL} />
+                  
+                  {/* Enhanced code blocks */}
+                  <div className="space-y-2.5 font-mono text-sm">
+                    <div className="flex items-start gap-3 p-3.5 rounded-lg bg-primary/10 border border-primary/20 backdrop-blur-sm shadow-sm hover:bg-primary/15 transition-colors">
+                      <span className="text-pink-600/70 font-bold">$</span>
+                      <code className="text-foreground/95 flex-1">az deployment create --template app-service</code>
+                    </div>
+                    <div className="flex items-start gap-3 p-3.5 rounded-lg bg-primary/10 border border-primary/20 backdrop-blur-sm ml-8 shadow-sm hover:bg-primary/15 transition-colors">
+                      <span className="text-pink-600 font-bold">✓</span>
+                      <code className="text-foreground/95 flex-1">Deployment successful: client-app-prod</code>
+                    </div>
+                    <div className="flex items-start gap-3 p-3.5 rounded-lg bg-primary/10 border border-primary/20 backdrop-blur-sm ml-16 shadow-sm hover:bg-primary/15 transition-colors">
+                      <span className="text-blue-500 font-bold">→</span>
+                      <code className="text-foreground/95 flex-1">Scaling to 10 instances...</code>
+                    </div>
+                  </div>
+                  
+                  {/* Enhanced status indicators - Multi-green theme */}
+                  <div className="flex items-center gap-6 pt-3 border-t border-primary/30">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-2.5 h-2.5 rounded-full bg-pink-500 shadow-sm" />
+                      <span className="text-xs text-muted-foreground font-mono font-semibold">Production</span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-2.5 h-2.5 rounded-full bg-primary shadow-sm" />
+                      <span className="text-xs text-muted-foreground font-mono font-semibold">Azure</span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-sm" />
+                      <span className="text-xs text-muted-foreground font-mono font-semibold">Active</span>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Enhanced floating technical icons with multi-green gradients */}
+                <div className="absolute -top-6 -right-6 w-20 h-20 rounded-2xl backdrop-blur-md border-2 border-pink-500/35 flex items-center justify-center shadow-2xl hover:scale-110 transition-transform z-20">
+                  <Cloud className="w-10 h-10 text-pink-600 group-hover:text-pink-600 transition-colors" />
+                </div>
+                <div className="absolute -bottom-6 -left-6 w-20 h-20 rounded-2xl backdrop-blur-md border-2 border-cyan-400/35 flex items-center justify-center shadow-2xl hover:scale-110 transition-transform z-20">
+                  <Code className="w-10 h-10 text-pink-600 group-hover:text-cyan-600 transition-colors" />
+                </div>
+                <div className="absolute top-1/2 -right-8 w-16 h-16 rounded-xl backdrop-blur-md border border-pink-500/25 flex items-center justify-center shadow-xl hover:scale-110 transition-transform z-20">
+                  <Shield className="w-8 h-8 text-pink-600/90 group-hover:text-pink-600 transition-colors" />
+                </div>
+              </div>
+              
+            </div>
           </FadeIn>
         </div>
       </section>
 
-      {/* Studio services */}
-      <section id="services" className="scroll-mt-16 border-b border-border bg-card">
-        <div className="container py-20 md:py-28">
-          <SectionHeading label="theNookhq Studio" title="Software and AI services for businesses">
-            From a first app to automating the work your team repeats every day, we design, build
-            and support software that fits how your business runs.
-          </SectionHeading>
-          <StaggerChildren className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {services.map((service, index) => {
+      {/* Services Grid - Vitech Studio Style */}
+      <section className="container py-24 relative overflow-hidden">
+        {/* Background with diagonal green lines like Vitech Studio */}
+        
+        <div className="relative">
+          <FadeIn className="mb-20 text-center">
+            <div className="inline-flex items-center rounded-full border border-primary/30 bg-card/50 backdrop-blur-md px-5 py-2 text-sm mb-8 shadow-lg">
+              <span className="text-foreground font-semibold">What we <span className="text-pink-600">offer</span></span>
+            </div>
+            <h2 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl mb-6">
+              <span className="text-foreground">
+                Our Services
+              </span>
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              Comprehensive solutions with <span className="text-pink-600 font-semibold">enterprise-grade security</span> to help your business grow and scale.
+            </p>
+          </FadeIn>
+          <StaggerChildren className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {services.map((service) => {
               const Icon = serviceIcons[service.id] || Code;
               return (
-                <StaggerItem key={service.id} className="h-full">
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="group flex h-full flex-col rounded-xl border border-border bg-background p-6 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/25"
-                  >
-                    <span className={`mb-5 flex h-11 w-11 items-center justify-center rounded-lg ${tints[index % tints.length]}`}>
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <h3 className="mb-2 text-lg font-semibold">{service.title}</h3>
-                    <p className="mb-5 flex-1 text-sm leading-relaxed text-muted-foreground">{service.shortDescription}</p>
-                    <span className="inline-flex items-center text-sm font-medium">
-                      Learn more
-                      <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </span>
+                <StaggerItem key={service.id}>
+                  <Link href={`/services/${service.slug}`} className="block group">
+                    <Card className="group-hover:shadow-2xl group-hover:border-pink-500/30 transition-all duration-500 cursor-pointer h-full border-2 border-primary/20 bg-card relative overflow-hidden">
+                      <CardHeader className="p-6">
+                        {/* Circular green icon with two-tone green like Vitech Studio */}
+                        <div className="w-16 h-16 rounded-full bg-[#fff0f6] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 border-2 border-pink-500/20">
+                          <Icon className="w-8 h-8 text-pink-600" strokeWidth={2} />
+                        </div>
+                        
+                        <CardTitle className="text-xl mb-3 font-bold text-foreground group-hover:text-pink-600 transition-colors">{service.title}</CardTitle>
+                        <CardDescription className="text-sm text-muted-foreground mb-4 leading-relaxed">
+                          {service.shortDescription.split(' ').map((word, idx) => {
+                            if (word.includes('Tailored') || word.includes('Azure') || word.includes('Streamline') || word.includes('Secure') || word.includes('Intelligent') || word.includes('Turn')) {
+                              return <span key={idx} className="text-pink-600 font-medium">{word} </span>;
+                            } else if (word.includes('applications') || word.includes('architecture') || word.includes('workflows') || word.includes('access') || word.includes('automation') || word.includes('data')) {
+                              return <span key={idx} className="text-pink-600/90">{word} </span>;
+                            } else if (word.includes('scale') || word.includes('secure') || word.includes('reliable') || word.includes('efficient') || word.includes('insights')) {
+                              return <span key={idx} className="text-cyan-600/90">{word} </span>;
+                            }
+                            return <span key={idx}>{word} </span>;
+                          })}
+                        </CardDescription>
+                        <CardDescription className="text-sm text-muted-foreground/80 leading-relaxed">
+                          {service.description.split(' ').slice(0, 15).map((word, idx) => {
+                            if (word.includes('custom') || word.includes('Azure') || word.includes('Microsoft') || word.includes('modern') || word.includes('automation') || word.includes('data')) {
+                              return <span key={idx} className="text-pink-600/70">{word} </span>;
+                            } else if (word.includes('scalable') || word.includes('secure') || word.includes('reliable') || word.includes('efficient')) {
+                              return <span key={idx} className="text-cyan-600/70">{word} </span>;
+                            }
+                            return <span key={idx}>{word} </span>;
+                          })}
+                          <span className="text-muted-foreground/80">...</span>
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent className="p-6 pt-0">
+                        <Button asChild variant="outline" className="w-full">
+                          <span>Get Started</span>
+                        </Button>
+                      </CardContent>
+                    </Card>
                   </Link>
                 </StaggerItem>
               );
@@ -181,107 +194,335 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Work */}
-      <section id="work" className="scroll-mt-16 border-b border-border">
-        <div className="container py-20 md:py-28">
-          <SectionHeading label="Selected work" title="Products we have built">
-            A few of the web and mobile products our studio has designed, built and shipped.
-          </SectionHeading>
-          <StaggerChildren className="grid gap-6 md:grid-cols-3">
-            {work.map((project) => (
-              <StaggerItem key={project.name} className="h-full">
-                <article className="group h-full overflow-hidden rounded-xl border border-border bg-card">
-                  <div className="overflow-hidden border-b border-border">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={project.image}
-                      alt={`${project.name} screenshot`}
-                      className="aspect-[8/5] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                      loading="lazy"
-                    />
+      {/* Stats with Percentages - Vitech Studio Style */}
+      <section className="container py-24 relative overflow-hidden">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Left side - Content */}
+          <FadeIn>
+            <h2 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl mb-6">
+              <span className="text-foreground">Building Scalable Solutions for</span>
+              <br />
+              <span className="text-pink-600">
+                Modern Businesses.
+              </span>
+            </h2>
+            <p className="text-lg text-muted-foreground mb-8 leading-relaxed max-w-xl">
+              At <span className="text-pink-600 font-semibold">theNookhq</span>, we combine <span className="text-pink-600 font-medium">senior-level engineering expertise</span> with <span className="text-cyan-600 font-medium">Azure-first architecture</span> and <span className="text-pink-600 font-semibold">security-first design</span> to deliver custom software solutions that solve real business problems. We&apos;re not just developers, we&apos;re your <span className="text-pink-600 font-medium">long-term technology partners</span>, committed to building systems that are <span className="text-pink-600 font-semibold">secure by default</span>, <span className="text-cyan-600 font-medium">scalable</span>, and support your growth.
+            </p>
+            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:shadow-xl transition-all">
+              <Link href="/#why-thenookhq">Learn more about us</Link>
+            </Button>
+          </FadeIn>
+
+          {/* Right side - Stats Cards */}
+          <div className="grid gap-6">
+            <FadeIn delay={0.1}>
+              <Card className="border-2 border-primary/20 bg-card p-6 hover:border-primary/30 hover:shadow-xl transition-all duration-500">
+                <div className="flex items-center gap-3 mb-3">
+                  <Smartphone className="w-8 h-8 text-pink-600" />
+                </div>
+                <h3 className="text-xl font-semibold text-foreground mb-2">Web &amp; Mobile Apps</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Cross-platform iOS, Android and web applications, from first MVP to App Store and Google Play launch.
+                </p>
+              </Card>
+            </FadeIn>
+            <FadeIn delay={0.2}>
+              <Card className="border-2 border-primary/20 bg-card p-6 hover:border-pink-500/30 hover:shadow-xl transition-all duration-500">
+                <div className="flex items-center gap-3 mb-3">
+                  <Zap className="w-8 h-8 text-cyan-600" />
+                </div>
+                <h3 className="text-xl font-semibold text-foreground mb-2">Cloud, Data &amp; <span className="text-pink-600">AI</span></h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Azure cloud, automation, data pipelines and dashboards, and AI solutions that save your team real time.
+                </p>
+              </Card>
+            </FadeIn>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section id="how-it-works" className="relative container py-24 my-24 overflow-hidden">
+        {/* Advanced technical background */}
+        
+        {/* Circuit-like decorative lines */}
+        
+        <div className="relative max-w-4xl mx-auto">
+          <FadeIn className="mb-20 text-center">
+            <div className="inline-flex items-center rounded-full border border-primary/20 bg-background/70 backdrop-blur-md px-5 py-2 text-sm mb-8 shadow-lg">
+              <span className="text-foreground font-semibold">Our process</span>
+            </div>
+            <h2 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl mb-6">
+              <span className="text-foreground">
+                How It Works
+              </span>
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+              A simple, transparent process from consultation to deployment.
+            </p>
+          </FadeIn>
+          <StaggerChildren className="grid gap-6 md:grid-cols-2">
+            {[
+              {
+                step: "01",
+                title: "Book a consultation",
+                description: "Schedule a free consultation to discuss your needs and challenges.",
+                icon: Calendar
+              },
+              {
+                step: "02",
+                title: "Define the solution",
+                description: "We work with you to design a solution that fits your business goals.",
+                icon: Target
+              },
+              {
+                step: "03",
+                title: "Build & deploy",
+                description: "Our team builds and deploys your solution with regular updates and feedback.",
+                icon: Rocket
+              },
+              {
+                step: "04",
+                title: "Support & scale",
+                description: "Ongoing support and optimization to ensure your solution grows with you.",
+                icon: TrendingUp
+              }
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <StaggerItem key={item.step}>
+                  <Card className="border-2 hover:border-primary/20 hover:shadow-lg transition-all duration-300">
+                    <CardHeader>
+                      <div className="flex items-start gap-4">
+                        <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
+                          <Icon className="w-7 h-7 text-pink-600" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="text-sm font-medium text-pink-600 mb-1">{item.step}</div>
+                          <CardTitle className="text-xl mb-2">{item.title}</CardTitle>
+                          <CardDescription className="text-base leading-relaxed">{item.description}</CardDescription>
+                        </div>
+                      </div>
+                    </CardHeader>
+                  </Card>
+                </StaggerItem>
+              );
+            })}
+          </StaggerChildren>
+        </div>
+      </section>
+
+      {/* Why theNookhq */}
+      <section id="why-thenookhq" className="container py-24 relative overflow-hidden">
+        {/* Advanced background decoration */}
+        
+        <div className="relative max-w-4xl mx-auto">
+          <FadeIn className="mb-20 text-center">
+            <div className="inline-flex items-center rounded-full border border-primary/20 bg-background/70 backdrop-blur-md px-5 py-2 text-sm mb-8 shadow-lg">
+              <span className="text-foreground font-semibold">Why <span className="text-pink-600">choose</span> <span className="text-cyan-600">us</span></span>
+            </div>
+            <h2 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl mb-6">
+              <span className="text-foreground">
+                Why theNookhq
+              </span>
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+              What sets us apart in delivering <span className="text-pink-600 font-medium">software solutions</span>.
+            </p>
+          </FadeIn>
+          
+          {/* Company Introduction */}
+          <FadeIn delay={0.1} className="mb-16">
+            <Card className="border-2 border-primary/20 bg-card p-8 md:p-12 relative overflow-hidden">
+              {/* Decorative background elements */}
+              
+              <div className="relative z-10">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-12 h-12 rounded-xl bg-primary flex items-center justify-center shadow-lg">
+                    <Users className="w-6 h-6 text-primary-foreground" />
                   </div>
-                  <div className="p-6">
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-brand">{project.type}</p>
-                    <h3 className="mb-2 text-lg font-semibold">{project.name}</h3>
-                    <p className="mb-4 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
-                        <span key={tag} className="rounded-md border border-border bg-secondary px-2.5 py-1 text-xs text-foreground/80">
-                          {tag}
-                        </span>
-                      ))}
+                  <h3 className="text-2xl font-bold text-foreground">
+                    About theNookhq
+                  </h3>
+                </div>
+                <div className="space-y-5 text-base md:text-lg leading-relaxed text-muted-foreground">
+                  <p>
+                    <span className="text-foreground font-semibold">theNookhq</span> is a <span className="text-pink-600 font-medium">Toronto-based technology company</span> that designs and builds <span className="text-cyan-600 font-medium">reliable, custom-built software</span>. We partner with businesses to deliver <span className="text-pink-600 font-medium">web and mobile apps</span>, <span className="text-cyan-600 font-medium">cloud infrastructure</span>, <span className="text-pink-600 font-medium">automation</span> and <span className="text-cyan-600 font-medium">AI-powered solutions</span>.
+                  </p>
+                  <p>
+                    Our team specializes in <span className="text-cyan-600 font-medium">custom software</span>, <span className="text-pink-600 font-medium">Microsoft Azure</span>, <span className="text-cyan-600 font-medium">DevOps</span>, <span className="text-pink-600 font-medium">identity and access management</span>, <span className="text-cyan-600 font-medium">automation and AI</span>, <span className="text-pink-600 font-medium">data &amp; business intelligence</span>, and <span className="text-cyan-600 font-medium">data governance &amp; security</span>. Every solution is driven by <span className="text-pink-600 font-medium">real business requirements</span> and built with <span className="text-cyan-600 font-semibold">security-first architecture</span>.
+                  </p>
+                  <p>
+                    Through <a href={ACADEMY_URL} className="text-pink-600 font-semibold underline-offset-4 hover:underline">theNookhq Academy</a>, we also train the next generation of tech talent in cloud, AI, data and software development.
+                  </p>
+                  <p>
+                    We take pride in <span className="text-pink-600 font-medium">transparent communication</span>, <span className="text-cyan-600 font-medium">dependable delivery</span>, and building <span className="text-pink-600 font-semibold">lasting partnerships</span> with the people and organizations we work with.
+                  </p>
+                </div>
+              </div>
+            </Card>
+          </FadeIn>
+          
+          <StaggerChildren className="grid gap-4 md:grid-cols-2">
+            {[
+              {
+                title: "Enterprise-grade security",
+                description: "Security is built into every solution from day one. We implement comprehensive data protection, access controls, encryption, and compliance frameworks to keep your data safe.",
+                icon: Shield
+              },
+              {
+                title: "Senior-level engineering experience",
+                description: "Our engineers build production systems with security and reliability as core principles.",
+                icon: Users
+              },
+              {
+                title: "Azure-first architecture",
+                description: "We leverage Microsoft Azure's full security capabilities for scalable, secure, and compliant solutions.",
+                icon: Cloud
+              },
+              {
+                title: "Data governance & compliance",
+                description: "We help you meet regulatory requirements (GDPR, HIPAA, SOC 2) and implement robust data governance frameworks.",
+                icon: Lock
+              },
+              {
+                title: "Scalable, maintainable systems",
+                description: "We build secure systems that grow with your business and are easy to maintain and monitor.",
+                icon: Code
+              },
+              {
+                title: "Long-term partnership mindset",
+                description: "We're invested in your success for the long haul, providing ongoing security monitoring and support.",
+                icon: Users
+              }
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+              <StaggerItem key={item.title}>
+                <Card className="border-2 border-primary/15 hover:border-pink-500/30 hover:shadow-xl transition-all duration-500 relative overflow-hidden bg-card group">
+                  {/* Technical overlay */}
+                  
+                  <CardHeader className="pb-4 relative z-10">
+                    <div className="flex gap-5">
+                      <div className="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-all duration-500 border border-primary/20 group-hover:border-pink-500/30 shadow-lg">
+                        <Icon className="h-7 w-7 text-pink-600 group-hover:text-cyan-600 transition-colors" />
+                      </div>
+                      <div className="flex-1">
+                        <CardTitle className="text-lg mb-2 font-bold group-hover:text-pink-600 transition-colors">
+                          {item.title.split(' ').map((word, idx) => {
+                            const cleanWord = word.replace(/[.,]/g, '');
+                            if (cleanWord === 'Senior-level' || cleanWord === 'Azure-first' || cleanWord === 'Security' || cleanWord === 'Scalable' || cleanWord === 'Long-term') {
+                              return <span key={idx} className="text-pink-600">{word} </span>;
+                            } else if (cleanWord === 'engineering' || cleanWord === 'architecture' || cleanWord === 'maintainable' || cleanWord === 'partnership') {
+                              return <span key={idx} className="text-cyan-600/90">{word} </span>;
+                            }
+                            return <span key={idx}>{word} </span>;
+                          })}
+                        </CardTitle>
+                        <CardDescription className="text-sm leading-relaxed text-muted-foreground">
+                          {item.description.split(' ').map((word, idx) => {
+                            const cleanWord = word.toLowerCase().replace(/[.,]/g, '');
+                            if (cleanWord.includes('scalable') || cleanWord.includes('secure') || cleanWord.includes('production')) {
+                              return <span key={idx} className="text-cyan-600/80">{word} </span>;
+                            } else if (cleanWord.includes('experience') || cleanWord.includes('azure') || cleanWord.includes('security')) {
+                              return <span key={idx} className="text-pink-600/80">{word} </span>;
+                            } else if (cleanWord.includes('systems') || cleanWord.includes('solutions') || cleanWord.includes('partnership')) {
+                              return <span key={idx} className="text-pink-600/80">{word} </span>;
+                            }
+                            return <span key={idx}>{word} </span>;
+                          })}
+                        </CardDescription>
+                      </div>
                     </div>
+                  </CardHeader>
+                  
+                  {/* Corner accent */}
+                </Card>
+              </StaggerItem>
+              );
+            })}
+          </StaggerChildren>
+        </div>
+      </section>
+
+      {/* Testimonials Section - Vitech Studio Style */}
+      <section className="container py-24 relative overflow-hidden">
+        {/* Wavy background pattern */}
+        
+        <div className="relative">
+          <FadeIn className="mb-16 text-center">
+            <div className="inline-flex items-center rounded-full border border-primary/30 bg-card/50 backdrop-blur-md px-4 py-1.5 text-sm mb-6">
+              <span className="text-pink-600 font-semibold">OUR WORK</span>
+            </div>
+            <h2 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl mb-6">
+              <span className="text-foreground">Products we have </span>
+              <span className="text-pink-600">
+                built.
+              </span>
+            </h2>
+          </FadeIn>
+          
+          <StaggerChildren className="grid gap-8 md:grid-cols-3">
+            {[
+              {
+                name: "Klefi",
+                type: "Mobile & web marketplace",
+                description: "On-demand services app for same-day delivery, auto detailing and vehicle maintenance, with iOS and Android apps, a web app and backend APIs.",
+                image: "/work/klefi.jpg",
+              },
+              {
+                name: "750hrs Tracker",
+                type: "SaaS platform",
+                description: "Time tracking and property management platform for real estate professionals, deployed on Azure.",
+                image: "/work/750hrs-tracker.jpg",
+              },
+              {
+                name: "VolunteerBridge",
+                type: "NGO web platform",
+                description: "Web app connecting volunteers with NGOs, with separate accounts for volunteers and organizations.",
+                image: "/work/volunteerbridge.jpg",
+              }
+            ].map((project) => (
+              <StaggerItem key={project.name}>
+                <Card className="border-2 border-primary/20 bg-card overflow-hidden h-full hover:border-primary/40 hover:shadow-xl transition-all duration-500">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={project.image} alt={`${project.name} screenshot`} className="w-full aspect-[8/5] object-cover object-top border-b border-primary/20" loading="lazy" />
+                  <div className="p-6">
+                    <div className="text-xs font-semibold uppercase tracking-wide text-pink-600 mb-2">{project.type}</div>
+                    <div className="font-semibold text-foreground text-lg mb-2">{project.name}</div>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{project.description}</p>
                   </div>
-                </article>
+                </Card>
               </StaggerItem>
             ))}
           </StaggerChildren>
         </div>
       </section>
 
-      {/* How it works */}
-      <section id="how-it-works" className="scroll-mt-16 border-b border-border bg-card">
-        <div className="container grid gap-12 py-20 md:py-28 lg:grid-cols-[1fr_1.4fr]">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHeading label="How it works" title="A simple, transparent process">
-              The same clear steps whether you are a business starting a project or a learner joining
-              the Academy.
-            </SectionHeading>
-          </div>
-          <ProcessTimeline />
-        </div>
-      </section>
-
-      {/* About */}
-      <section id="about" className="scroll-mt-16 border-b border-border">
-        <div className="container grid gap-12 py-20 md:py-28 lg:grid-cols-2">
-          <FadeIn className="max-w-xl">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand">About us</p>
-            <h2 className="mb-6 text-3xl font-bold tracking-tight sm:text-4xl">About theNookhq</h2>
-            <div className="space-y-5 text-base leading-relaxed text-muted-foreground md:text-lg">
-              <p>
-                theNookhq is a Toronto-based technology company with two sides: an Academy that
-                trains people for careers and certifications in cloud, AI, data and software
-                development, and a Studio that builds apps, automations and AI solutions for
-                businesses.
-              </p>
-              <p>
-                Our team of engineers, data specialists and instructors brings real project
-                experience into every class and every client engagement. What we teach is what we
-                use, and what we build, we explain.
-              </p>
-            </div>
-          </FadeIn>
-          <FadeIn delay={0.1}>
-            <h3 className="mb-5 text-lg font-semibold">Why people choose us</h3>
-            <ul className="divide-y divide-border rounded-xl border border-border bg-card">
-              {reasons.map((reason) => (
-                <li key={reason} className="flex gap-4 p-5">
-                  <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand" />
-                  <span className="text-foreground/90">{reason}</span>
-                </li>
-              ))}
-            </ul>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="container py-20 md:py-24">
+      {/* Consultation CTA */}
+      <section className="container py-24">
         <FadeIn>
-          <div className="rounded-2xl border border-nook-yellow/40 bg-nook-yellow-soft px-8 py-14 text-center md:px-16">
-            <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">Ready to start?</h2>
-            <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-foreground/75">
-              Join the next Academy cohort, book a tutoring session, or tell us about the app,
-              automation or AI project your business needs.
-            </p>
-            <div className="flex flex-col justify-center gap-3 sm:flex-row">
-              <Button asChild size="lg">
-                <a href={ACADEMY_URL} target="_blank" rel="noopener noreferrer">Apply to the Academy</a>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="bg-card">
-                <Link href="/book-consultation">Book a consultation</Link>
-              </Button>
+          <div className="relative rounded-3xl bg-[#fff0f6] border-2 border-pink-500/20 p-12 md:p-16 text-center text-foreground overflow-hidden">
+            
+            
+            <div className="relative">
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl mb-4">
+                Ready to get started?
+              </h2>
+              <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+                Book a <span className="font-semibold">free consultation</span> to discuss how we can help solve your <span className="font-semibold">business challenges</span>, or explore theNookhq Academy to start your tech career.
+              </p>
+              <div className="mt-10">
+                <div className="flex flex-col justify-center gap-3 sm:flex-row">
+                  <Button asChild size="lg" className="bg-[#111827] text-white hover:bg-[#111827]/90">
+                    <Link href="/book-consultation">Book a consultation</Link>
+                  </Button>
+                  <Button asChild size="lg" variant="outline">
+                    <a href={ACADEMY_URL}>Explore the Academy</a>
+                  </Button>
+                </div>
+              </div>
             </div>
           </div>
         </FadeIn>
@@ -289,3 +530,4 @@ export default function Home() {
     </>
   );
 }
+

@@ -63,13 +63,13 @@ export default function BookConsultationPage() {
       <div className="container py-24">
         <div className="max-w-2xl mx-auto text-center">
           <div className="mb-8">
-            <CheckCircle2 className="h-16 w-16 text-brand mx-auto mb-4" />
+            <CheckCircle2 className="h-16 w-16 text-pink-600 mx-auto mb-4" />
             <h1 className="text-4xl font-bold tracking-tight mb-4">Request Received</h1>
             <p className="text-lg text-muted-foreground">
               We&apos;ve received your consultation request. Our team will reach out to you shortly to schedule your free consultation.
             </p>
           </div>
-          <Button asChild className="">
+          <Button asChild className="bg-pink-500 hover:bg-pink-400">
             <a href="/">Return to home</a>
           </Button>
         </div>
@@ -81,8 +81,8 @@ export default function BookConsultationPage() {
     <div className="container py-24">
       <div className="max-w-3xl mx-auto">
         <div className="mb-12 text-center">
-          <div className="inline-flex items-center rounded-full border border-border bg-card px-4 py-1.5 text-sm mb-6">
-            <Calendar className="h-4 w-4 text-brand mr-2" />
+          <div className="inline-flex items-center rounded-full border border-primary/30 bg-card/50 backdrop-blur-md px-4 py-1.5 text-sm mb-6 shadow-lg">
+            <Calendar className="h-4 w-4 text-pink-600 mr-2" />
             <span className="text-foreground font-medium">Book a Consultation</span>
           </div>
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl mb-4">
@@ -91,7 +91,7 @@ export default function BookConsultationPage() {
             </span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Schedule a free consultation to explore how theNookhq can help your business, or to talk about tutoring and our cohort programs.
+            Schedule a free consultation to explore how theNookhq can help your business thrive.
           </p>
         </div>
 
@@ -193,7 +193,7 @@ export default function BookConsultationPage() {
                 type="submit" 
                 disabled={quickForm.formState.isSubmitting} 
                 size="lg"
-                className="w-full md:w-auto px-12"
+                className="bg-pink-500 hover:bg-pink-400 text-primary-foreground shadow-lg hover:shadow-xl transition-all w-full md:w-auto px-12"
               >
                 {quickForm.formState.isSubmitting ? "Submitting..." : "Get an Appointment"}
               </Button>

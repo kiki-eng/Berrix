@@ -6,14 +6,14 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Menu } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+
+const ACADEMY_URL = "https://thenookhq.vercel.app";
 import { useState } from "react";
 
 const navigation = [
-  { name: "Academy", href: "/#academy" },
-  { name: "Services", href: "/#services" },
-  { name: "Work", href: "/#work" },
+  { name: "Services", href: "/services" },
   { name: "How It Works", href: "/#how-it-works" },
-  { name: "About", href: "/#about" },
+  { name: "About", href: "/#why-thenookhq" },
 ];
 
 export default function Header() {
@@ -46,19 +46,20 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/90">
+    <header className="sticky top-0 z-50 w-full border-b border-primary/20 bg-background/95 backdrop-blur-md supports-[backdrop-filter]:bg-background/90 shadow-lg">
       <nav className="container flex h-16 items-center justify-between">
         <Logo onClick={handleLinkClick} />
         <div className="hidden lg:flex items-center space-x-8">
           {navigation.map((item) => {
+            const isActive = pathname === item.href || (item.href.startsWith("/#") && pathname === "/");
             return (
               <Link
                 key={item.name}
                 href={item.href}
                 onClick={(e) => handleAnchorClick(e, item.href)}
                 className={cn(
-                  "text-sm font-medium transition-colors hover:text-amber-600",
-                  pathname === item.href ? "text-foreground" : "text-foreground/75"
+                  "text-sm font-medium transition-colors hover:text-pink-600",
+                  isActive ? "text-foreground" : "text-muted-foreground"
                 )}
               >
                 {item.name}
@@ -66,9 +67,12 @@ export default function Header() {
             );
           })}
         </div>
-        <div className="hidden lg:flex">
+        <div className="hidden lg:flex items-center gap-3">
+          <Button asChild variant="outline">
+            <a href={ACADEMY_URL}>Explore the Academy</a>
+          </Button>
           <Button asChild>
-            <Link href="/book-consultation">Get in touch</Link>
+            <Link href="/book-consultation">Book Consultation</Link>
           </Button>
         </div>
         <div className="lg:hidden">
@@ -86,6 +90,7 @@ export default function Header() {
         <div className="lg:hidden border-t bg-background">
           <div className="container py-4 space-y-4">
             {navigation.map((item) => {
+              const isActive = pathname === item.href || (item.href.startsWith("/#") && pathname === "/");
               return (
                 <Link
                   key={item.name}
@@ -95,16 +100,19 @@ export default function Header() {
                     handleLinkClick();
                   }}
                   className={cn(
-                    "block text-sm font-medium transition-colors hover:text-amber-600 py-2",
-                    "text-foreground/80"
+                    "block text-sm font-medium transition-colors hover:text-pink-600 py-2",
+                    isActive ? "text-foreground" : "text-muted-foreground"
                   )}
                 >
                   {item.name}
                 </Link>
               );
             })}
+            <Button asChild variant="outline" className="w-full" onClick={handleLinkClick}>
+              <a href={ACADEMY_URL}>Explore the Academy</a>
+            </Button>
             <Button asChild className="w-full" onClick={handleLinkClick}>
-              <Link href="/book-consultation">Get in touch</Link>
+              <Link href="/book-consultation">Book Consultation</Link>
             </Button>
           </div>
         </div>

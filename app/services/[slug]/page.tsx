@@ -31,8 +31,8 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
             {(() => {
               const Icon = serviceIcons[service.id];
               return Icon ? (
-                <div className="w-20 h-20 rounded-2xl bg-brand-soft flex items-center justify-center">
-                  <Icon className="w-10 h-10 text-brand" />
+                <div className="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center">
+                  <Icon className="w-10 h-10 text-pink-600" />
                 </div>
               ) : null;
             })()}
@@ -53,8 +53,8 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
                 {(() => {
                   const Icon = serviceIcons[service.id];
                   return Icon ? (
-                    <div className="w-10 h-10 rounded-xl bg-brand-soft flex items-center justify-center">
-                      <Icon className="w-6 h-6 text-brand" />
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                      <Icon className="w-6 h-6 text-pink-600" />
                     </div>
                   ) : null;
                 })()}
@@ -70,7 +70,7 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
         {/* Problems it solves */}
         <section className="mb-16">
           <div className="flex items-center gap-3 mb-6">
-            <AlertCircle className="w-6 h-6 text-brand" />
+            <AlertCircle className="w-6 h-6 text-pink-600" />
             <h2 className="text-2xl font-semibold">Problems it solves</h2>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
@@ -78,8 +78,8 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
               <Card key={index} className="border-2 hover:border-primary/20 hover:shadow-md transition-all">
                 <CardContent className="p-4">
                   <div className="flex gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-brand-soft flex items-center justify-center flex-shrink-0">
-                      <AlertCircle className="h-5 w-5 text-brand" />
+                    <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                      <AlertCircle className="h-5 w-5 text-pink-600" />
                     </div>
                     <p className="text-muted-foreground leading-relaxed">{problem}</p>
                   </div>
@@ -92,7 +92,7 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
         {/* What we deliver */}
         <section className="mb-16">
           <div className="flex items-center gap-3 mb-6">
-            <Package className="w-6 h-6 text-brand" />
+            <Package className="w-6 h-6 text-pink-600" />
             <h2 className="text-2xl font-semibold">What we deliver</h2>
           </div>
           <div className="grid gap-4">
@@ -100,8 +100,8 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
               <Card key={index} className="border-2 hover:border-primary/20 hover:shadow-md transition-all">
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-brand-soft flex items-center justify-center flex-shrink-0">
-                      <Package className="h-5 w-5 text-brand" />
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                      <Package className="h-5 w-5 text-pink-600" />
                     </div>
                     {deliverable}
                   </CardTitle>
@@ -114,7 +114,7 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
         {/* Tools & technologies */}
         <section className="mb-16">
           <div className="flex items-center gap-3 mb-6">
-            <Wrench className="w-6 h-6 text-brand" />
+            <Wrench className="w-6 h-6 text-pink-600" />
             <h2 className="text-2xl font-semibold">Tools & technologies used</h2>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -123,7 +123,7 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
                 key={index}
                 className="inline-flex items-center gap-2 rounded-lg border-2 bg-card px-4 py-2 text-sm font-medium hover:border-primary/20 hover:bg-primary/5 transition-all"
               >
-                <Wrench className="w-4 h-4 text-brand/60" />
+                <Wrench className="w-4 h-4 text-pink-600/60" />
                 {tool}
               </span>
             ))}
@@ -131,14 +131,13 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
         </section>
 
         {/* CTA */}
-        <section className="relative rounded-2xl bg-primary p-8 md:p-12 text-center text-primary-foreground overflow-hidden">
-          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-20" />
+        <section className="relative rounded-3xl bg-primary p-8 md:p-12 text-center text-primary-foreground overflow-hidden">
           <div className="relative">
             <h2 className="text-2xl font-semibold mb-4 md:text-3xl">Ready to get started?</h2>
             <p className="text-primary-foreground/90 mb-6 max-w-2xl mx-auto leading-relaxed">
               Book a free consultation to discuss how {service.title} can help solve your business challenges.
             </p>
-            <Button asChild size="lg" variant="secondary" className="">
+            <Button asChild size="lg" variant="secondary" className="shadow-xl hover:shadow-2xl transition-shadow">
               <Link href="/book-consultation">Book a consultation</Link>
             </Button>
           </div>

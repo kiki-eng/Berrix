@@ -21,16 +21,16 @@ export default function ServicesPage() {
           const Icon = serviceIcons[service.id];
           return (
             <Link key={service.id} href={`/services/${service.slug}`} className="block group">
-              <Card className="group-hover:border-foreground/30 transition-colors flex flex-col cursor-pointer h-full border">
+              <Card className="group-hover:shadow-xl group-hover:border-primary/20 transition-all duration-300 flex flex-col cursor-pointer h-full border-2 hover:-translate-y-1">
                 <CardHeader>
-                  <div className="w-14 h-14 rounded-xl bg-brand-soft flex items-center justify-center mb-4">
-                    <Icon className="w-7 h-7 text-brand" />
+                  <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300">
+                    <Icon className="w-7 h-7 text-pink-600" />
                   </div>
-                  <CardTitle className="text-xl group-hover:text-primary transition-colors">{service.title}</CardTitle>
+                  <CardTitle className="text-xl group-hover:text-pink-600 transition-colors">{service.title}</CardTitle>
                   <CardDescription className="text-base leading-relaxed">{service.shortDescription}</CardDescription>
                 </CardHeader>
                 <CardContent className="flex-1 flex flex-col justify-end">
-                  <span className="inline-flex items-center text-sm font-medium text-primary group-hover:gap-2 transition-all">
+                  <span className="inline-flex items-center text-sm font-medium text-pink-600 group-hover:gap-2 transition-all">
                     Learn more
                     <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
